@@ -39,8 +39,8 @@ The DMARC/SPF/DKIM rules YADT implements, and why it scores things the way it do
 
 How the pieces fit together, and what's under the hood.
 
-- System Architecture Overview
-- Tech Stack & Licenses
+- [System Architecture Overview](System-Architecture-Overview)
+- [Tech Stack & Licenses](Tech-Stack-and-Licenses)
 
 ## 📈 [Production & Scaling](Production-and-Scaling)
 

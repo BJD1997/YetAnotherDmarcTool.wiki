@@ -17,8 +17,8 @@
 - Domain Rating
 
 **🏗️ [Architecture](Architecture-and-Internals)**
-- System Overview
-- Tech Stack & Licenses
+- [System Overview](System-Architecture-Overview)
+- [Tech Stack & Licenses](Tech-Stack-and-Licenses)
 
 **📈 [Production & Scaling](Production-and-Scaling)**
 - [Scaling Horizontally](Scaling-Horizontally)
