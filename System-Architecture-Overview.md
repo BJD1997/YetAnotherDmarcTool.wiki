@@ -31,7 +31,7 @@ already run and have hardened (RLS, encryption-at-rest, backups) keeps the
 attack surface and the ops burden down. The `background_jobs` Postgres queue
 (`SELECT ... FOR UPDATE SKIP LOCKED`) comfortably handles this workload's
 cadence; it's an internal abstraction that could move to a broker later if a
-genuinely high-throughput need appeared. See
+high-throughput need appeared. See
 **[Scaling Horizontally](Scaling-Horizontally)** for how this scales in
 practice.
 

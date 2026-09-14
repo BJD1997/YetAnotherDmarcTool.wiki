@@ -12,7 +12,7 @@ organization onboarded.
   a managed, autoscaling cloud deployment.
 
 All three run the same container images — pick whichever fits how you already
-manage infrastructure, not a "which is more supported" question.
+manage infrastructure.
 
 **Configuring:**
 - **[Configuration Reference](Configuration-Reference)** — every environment
@@ -20,8 +20,8 @@ manage infrastructure, not a "which is more supported" question.
 
 **After it's running:**
 - **[Onboarding Your First Organization](Onboarding-Your-First-Organization)** —
-  the actual click-by-click flow: creating an org, connecting a mailbox,
-  verifying a domain, adding DKIM selectors.
+  the click-by-click flow: creating an org, connecting a mailbox, verifying
+  a domain, adding DKIM selectors.
 
 ---
 *[Home](Home) · [Core Concepts →](Core-Concepts)*

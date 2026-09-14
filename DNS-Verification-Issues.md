@@ -1,8 +1,5 @@
 # DNS Verification Issues
 
-*This page is being expanded with more scenarios — the guidance below is
-accurate today.*
-
 ## Domain stuck as "unverified"
 
 A domain must prove DNS control before any checks run against it:

@@ -23,9 +23,8 @@ stats.
 
 Every record is matched by its own `header_from` at ingestion. The
 report-level domain (`policy_published/domain`) is still tracked
-separately — used for report browsing and policy-stability calculations,
-which genuinely are report-level concerns — just not for per-record
-attribution.
+separately, for report browsing and policy-stability calculations — just
+not for per-record attribution.
 
 ## Worked example
 

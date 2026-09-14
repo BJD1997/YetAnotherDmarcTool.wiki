@@ -1,8 +1,5 @@
 # Scaling Horizontally
 
-*This page is being expanded — the core explanation below is accurate and
-complete today, from the README.*
-
 A single `api` + single `worker` on one well-specced VM is plenty for one
 operator or a handful of orgs, and is the default. When you need more, both
 tiers scale horizontally without a message broker — just Postgres:
@@ -35,13 +32,13 @@ tiers scale horizontally without a message broker — just Postgres:
   to offload report/trend/posture dashboard endpoints there — unset by
   default, entirely opt-in. **Known limitation:** three of these endpoints
   can write to a small sender-identity cache on a miss, so don't point this
-  at a genuinely read-only replica yet — what IS safe today is a second
-  connection to the same primary.
+  at a read-only replica yet — what IS safe today is a second connection to
+  the same primary.
 - **Still single by default: Postgres and the resolver.** Use a managed,
   backed-up Postgres instance in production, or add a read replica per
-  above. Postgres sharding is a deliberately deferred future option — the
+  above. Postgres sharding is a deferred future option — the
   RLS-by-`organization_id` data model already gives it a natural shard key
-  if a single primary's vertical ceiling is ever genuinely the bottleneck.
+  if a single primary's vertical ceiling ever becomes the bottleneck.
 
 Full env var reference → **[Configuration Reference](Configuration-Reference)**.
 

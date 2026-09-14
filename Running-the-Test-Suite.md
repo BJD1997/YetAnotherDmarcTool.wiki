@@ -1,8 +1,5 @@
 # Running the Test Suite
 
-*This page is being expanded — the core explanation below is accurate and
-complete today, from the README.*
-
 ```bash
 cd backend
 pip install -r requirements-dev.txt
@@ -17,13 +14,13 @@ Several of these tests exist specifically because the logic they cover had
 a real bug found and fixed during development; they're regression tests as
 much as documentation of the intended behavior.
 
-**Row-level security** — the actual multi-tenancy boundary — has its own
+**Row-level security** — the multi-tenancy boundary — has its own
 integration suite (`backend/tests/test_rls.py`) that runs against a real
 Postgres **as the non-owner `dmarc_app` role** (the one `FORCE ROW LEVEL
 SECURITY` binds, and the one the app connects as), so it proves the same
 isolation that protects production rather than mocking it. See
 **[Multi-Tenancy & Row-Level Security](Multi-Tenancy-and-Row-Level-Security)**
-for what it actually checks.
+for what it checks.
 
 Those tests are gated on a `TEST_DATABASE_URL` env var; without it they
 skip, so the default `pytest` run stays fast and needs no database. To run

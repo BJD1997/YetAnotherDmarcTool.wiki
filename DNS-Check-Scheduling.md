@@ -1,8 +1,5 @@
 # How DNS Checks Are Scheduled
 
-*This page is being expanded with a worked example — the core explanation
-below is accurate and complete today, from the README.*
-
 **TL;DR:** verified domains get re-checked automatically every 6+ hours; a
 newly-verified domain gets its first check within one tick, not a full wait.
 

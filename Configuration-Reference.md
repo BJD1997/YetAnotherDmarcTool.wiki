@@ -33,7 +33,7 @@ dashboard runs fine but never ingests a report.
 
 | Variable | Required | What it does |
 |---|---|---|
-| `ENTRA_SSO_CLIENT_ID` / `ENTRA_SSO_CLIENT_SECRET` | Optional | Genuinely optional — local email+password+TOTP login works fine with this unset. Enables "Sign in with Microsoft" (delegated OIDC) for organizations on Microsoft 365. |
+| `ENTRA_SSO_CLIENT_ID` / `ENTRA_SSO_CLIENT_SECRET` | Optional | Enables "Sign in with Microsoft" (delegated OIDC) for organizations on Microsoft 365. Local email+password+TOTP login works the same either way. |
 
 ## Operator-hosted reporting mailbox
 
