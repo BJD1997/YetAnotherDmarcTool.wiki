@@ -6,11 +6,9 @@ connects a mailbox and completes two Microsoft-side consent steps → domains
 get verified → checks start running.
 
 This is the actual current flow, kept in sync with the app rather than a
-design-time plan — steps here are what the UI does. Written from the
-multi-tenant model the app actually has (an "operator" who can create/manage
-organizations, and the organizations themselves) — that's a description of
-the app's own architecture, not a claim that this is run as a commercial
-service for paying clients.
+design-time plan — steps here are what the UI does, from the app's
+multi-tenant model: an "operator" who can create/manage organizations, and
+the organizations themselves.
 
 ## 1. Platform admin: create the organization
 

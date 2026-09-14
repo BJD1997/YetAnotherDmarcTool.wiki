@@ -1,14 +1,15 @@
 # Contributing & Development
 
-*This chapter is being written — full pages are coming shortly.*
+- **[Local Development Setup](Local-Development-Setup)** — running the
+  backend/frontend outside Docker, and the pre-PR checklist.
+- **[Running the Test Suite](Running-the-Test-Suite)** — the unit suite,
+  the RLS integration suite, and what CI covers.
+- **[Code Style Guide](Code-Style-Guide)** — the conventions the codebase
+  actually follows.
 
-- Local Development Setup
-- Running the Test Suite
-- Code Style Guide
-
-These pages are a narrative companion to
+The rules themselves live in
 [`CONTRIBUTING.md`](https://github.com/BJD1997/YetAnotherDmarcTool/blob/master/CONTRIBUTING.md)
-in the repo, which stays the actual rules and is up to date today.
+in the repo — these pages are the narrative walkthrough.
 
 ---
 *[← Troubleshooting & FAQ](Troubleshooting-and-FAQ) · [Home](Home) · [Roadmap →](Roadmap)*

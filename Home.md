@@ -4,12 +4,7 @@ The full documentation for **YetAnotherDmarcTool (YADT)** — a self-hosted,
 multi-tenant DMARC / TLS-RPT reporting dashboard. The [README](https://github.com/BJD1997/YetAnotherDmarcTool#readme)
 is the fast overview and quick start; this wiki is where the depth lives.
 
-Live, read-only demo: **[demo.yetanotherdmarctool.com](https://demo.yetanotherdmarctool.com)**
-
-> 🚧 This wiki is a work in progress. Fully-written pages are linked below;
-> unlinked items are titled so you know what's coming, and the
-> [README](https://github.com/BJD1997/YetAnotherDmarcTool#readme) already
-> covers all of them today.
+Live demo: **[demo.yetanotherdmarctool.com](https://demo.yetanotherdmarctool.com)**
 
 ---
 
@@ -28,12 +23,12 @@ Deploying YADT and setting up your first organization.
 The DMARC/SPF/DKIM rules YADT implements, and why it scores things the way it does.
 
 - [Multi-Tenancy & Row-Level Security (RLS)](Multi-Tenancy-and-Row-Level-Security)
-- DMARC Subdomain Policy Inheritance
-- How Reports Are Attributed to a Domain
-- SPF `~all` vs `-all`: Conditional Mode
-- Detected Domains: Finding Unregistered Senders
+- [DMARC Subdomain Policy Inheritance](DMARC-Subdomain-Policy-Inheritance)
+- [How Reports Are Attributed to a Domain](How-Reports-Are-Attributed-to-a-Domain)
+- [SPF `~all` vs `-all`: Conditional Mode](SPF-Conditional-Mode)
+- [Detected Domains: Finding Unregistered Senders](Detected-Domains)
 - [How DNS Checks Are Scheduled](DNS-Check-Scheduling)
-- Domain Rating: How the 0–100 Score Is Calculated
+- [Domain Rating: How the 0–100 Score Is Calculated](Domain-Rating-Explained)
 
 ## 🏗️ [Architecture & Internals](Architecture-and-Internals)
 
@@ -47,19 +42,19 @@ How the pieces fit together, and what's under the hood.
 Running YADT beyond a single operator.
 
 - [Scaling Horizontally](Scaling-Horizontally)
-- Updating & Release Channels
+- [Updating & Release Channels](Updating-and-Release-Channels)
 
 ## 🩹 [Troubleshooting & FAQ](Troubleshooting-and-FAQ)
 
-- Common Deployment Problems
+- [Common Deployment Problems](Common-Deployment-Problems)
 - [Report Ingestion Troubleshooting](Report-Ingestion-Troubleshooting)
 - [DNS Verification Issues](DNS-Verification-Issues)
 
 ## 🤝 [Contributing & Development](Contributing-and-Development)
 
-- Local Development Setup
+- [Local Development Setup](Local-Development-Setup)
 - [Running the Test Suite](Running-the-Test-Suite)
-- Code Style Guide
+- [Code Style Guide](Code-Style-Guide)
 
 The rules themselves live in [CONTRIBUTING.md](https://github.com/BJD1997/YetAnotherDmarcTool/blob/master/CONTRIBUTING.md)
 in the repo — these wiki pages are the narrative walkthrough.
