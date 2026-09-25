@@ -35,6 +35,51 @@ count toward `example.com`'s pass rate. Attributed by `header_from`
 (what YADT does): 80 count toward `example.com`, 20 toward
 `mail.example.com` — each domain's dashboard reflects its own traffic.
 
+## Which organization a report belongs to
+
+Before any of the above, a report has to be tied to an organization:
+
+- **An organization's own mailbox** (Microsoft 365, connected in Settings):
+  everything that arrives there belongs to that organization.
+- **The operator-hosted mailbox** (a `+tag` address per domain, shared by
+  every organization that uses one): each email is matched on the hosted
+  address in its **`To:` header**. Report senders always put the `rua=`
+  address there — a record listing several addresses gets either one email
+  with all of them in `To:` or one email per address, and both match.
+
+The one setup that doesn't match: **forwarding** reports from another
+address to a hosted address. A forward keeps its original `To:`, so the
+hosted address isn't in it and the report is skipped as unmatched (counted
+in the worker log's `hosted reports poll: … unmatched` line). Point `rua=`
+at the hosted address directly instead of forwarding to it.
+
+## Forged reports and sender verification
+
+Reporting addresses are public — they're published in DNS — so anyone can
+email a "report" to one. Every report email is therefore checked against
+the verdict the receiving mailbox (Exchange Online) stamps on it in its
+`Authentication-Results` header:
+
+| Report email's own DMARC result | What happens |
+|---|---|
+| `pass` (or Microsoft's `bestguesspass`) | Verified: counted everywhere as normal |
+| `fail`, `none`, or anything else | Stored, but left out of every pass rate, sender list, rating and report view |
+| No verdict in the headers | Counted as normal (same as reports ingested before this check existed) |
+
+Only the topmost `Authentication-Results` header is read — the receiving
+server adds its own on top, so a header a forger wrote into their message
+never counts.
+
+A verified report also **replaces** an earlier unverified one with the same
+report ID, so a forger can't block a genuine report by sending a fake copy
+of it first. The reverse doesn't happen: an unverified copy never replaces
+a verified one.
+
+The authenticated sender domain is stored with each report. It isn't
+required to match the reporter named inside the report: large senders
+legitimately differ (Yahoo sends from `dmarc.yahoo.com` for reports that
+name `yahooinc.com`).
+
 ## Where you'll see this
 
 Report drill-down, and each domain's DMARC pass-rate feeding its
@@ -42,6 +87,7 @@ Report drill-down, and each domain's DMARC pass-rate feeding its
 
 ## See also
 
+- [Report Ingestion Troubleshooting](Report-Ingestion-Troubleshooting)
 - [Detected Domains: Finding Unregistered Senders](Detected-Domains)
 - [DMARC Subdomain Policy Inheritance](DMARC-Subdomain-Policy-Inheritance)
 

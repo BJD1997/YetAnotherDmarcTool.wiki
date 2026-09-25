@@ -10,6 +10,29 @@ Docker socket access and pulls + redeploys automatically. Requires
 console still shows "update available" notices from the periodic check,
 just without a one-click trigger.
 
+An in-app update:
+
+1. pulls the new `api`, `worker`, `migrate` and `updater` images,
+2. runs the database migrations,
+3. restarts `api` and `worker` (never `db` or `resolver`),
+4. writes the new `IMAGE_TAG` into your `.env` — so a later manual
+   `docker compose up -d` keeps the new version instead of going back to
+   the old one,
+5. replaces the `updater` itself with the new image.
+
+It only accepts a real release tag newer than the running version.
+
+**Upgrading from v0.1.5-beta9 or older:** the updater in those versions
+can't replace itself yet, so do that one upgrade from the host:
+
+```bash
+git pull   # docker-compose.yml now mounts .env writable into the updater
+sed -i 's/^IMAGE_TAG=.*/IMAGE_TAG=<new tag>/' .env
+docker compose pull api worker migrate updater
+docker compose run --rm --no-deps migrate
+docker compose up -d --no-deps api worker updater
+```
+
 ## Portainer Stacks
 
 Change the `IMAGE_TAG` environment variable and redeploy the stack —

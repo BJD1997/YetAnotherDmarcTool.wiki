@@ -35,5 +35,18 @@ operator-hosted mailbox) go through this one app registration. Unset, the
 dashboard still runs fine and does DNS checks, but nothing is ever
 ingested. See **[Configuration Reference](Configuration-Reference)**.
 
+## A specific report arrived but doesn't show up
+
+Two causes, both logged by the worker:
+
+- **Its email failed sender verification** — the mailbox poll's job stats
+  (`/admin/job-runs`) show an `unverified_senders` count, and the worker log
+  has a `failed sender authentication` line with the sender's domain. The
+  report is kept but not shown; see
+  [Forged reports and sender verification](How-Reports-Are-Attributed-to-a-Domain#forged-reports-and-sender-verification).
+- **It was forwarded to a hosted address** instead of sent to it directly —
+  counted as `unmatched` in the `hosted reports poll` log line. See
+  [Which organization a report belongs to](How-Reports-Are-Attributed-to-a-Domain#which-organization-a-report-belongs-to).
+
 ---
 *[← Troubleshooting & FAQ](Troubleshooting-and-FAQ) · [Home](Home)*
