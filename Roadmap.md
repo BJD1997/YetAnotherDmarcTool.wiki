@@ -13,6 +13,16 @@ ingest from essentially any mailbox and is the single biggest lever for
 broader self-hosted adoption. DNS-checks-only use already needs no mailbox
 at all — this is about the report side.
 
+## API tokens and public API docs
+
+Today the API serves the dashboard itself: it signs in with a browser
+session and two-factor authentication, so there's no supported way to
+script against it. **API tokens** — created per organization in Settings,
+read-only to start, revocable, and logged — would let you pull pass rates,
+sender inventory and DNS check results into your own monitoring, reporting
+or scripts. The interactive API docs (`/docs`, `/openapi.json`, off by
+default since v0.1.5) would then be published as the reference for them.
+
 ## Horizontal scale-out
 
 A real message queue and multiple workers, for the many-tenant /
