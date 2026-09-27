@@ -39,11 +39,11 @@ ingested. See **[Configuration Reference](Configuration-Reference)**.
 
 Two causes, both logged by the worker:
 
-- **Its email failed sender verification** — the mailbox poll's job stats
-  (`/admin/job-runs`) show an `unverified_senders` count, and the worker log
-  has a `failed sender authentication` line with the sender's domain. The
-  report is kept but not shown; see
-  [Forged reports and sender verification](How-Reports-Are-Attributed-to-a-Domain#forged-reports-and-sender-verification).
+- **The report sender check left it out.** The domain's Reports or TLS
+  reports page shows a "left out" notice; **Review** lists each report and
+  why. See
+  [Forged reports and sender verification](How-Reports-Are-Attributed-to-a-Domain#forged-reports-and-sender-verification)
+  for the setting that decides this.
 - **It was forwarded to a hosted address** instead of sent to it directly —
   counted as `unmatched` in the `hosted reports poll` log line. See
   [Which organization a report belongs to](How-Reports-Are-Attributed-to-a-Domain#which-organization-a-report-belongs-to).

@@ -56,29 +56,36 @@ at the hosted address directly instead of forwarding to it.
 ## Forged reports and sender verification
 
 Reporting addresses are public — they're published in DNS — so anyone can
-email a "report" to one. Every report email is therefore checked against
-the verdict the receiving mailbox (Exchange Online) stamps on it in its
-`Authentication-Results` header:
+email a report to one. For every report email, three facts are recorded
+from the headers Exchange Online adds:
 
-| Report email's own DMARC result | What happens |
-|---|---|
-| `pass` (or Microsoft's `bestguesspass`) | Verified: counted everywhere as normal |
-| `fail`, `none`, or anything else | Stored, but left out of every pass rate, sender list, rating and report view |
-| No verdict in the headers | Counted as normal (same as reports ingested before this check existed) |
+- **Origin:** whether it came from outside your Microsoft 365 organization.
+  Mail from inside never gets Exchange's sender check.
+- **DMARC result** of the email itself (from the topmost
+  `Authentication-Results` header, the one the receiving server adds).
+- **Sender matches reporter:** whether the sender's domain belongs to the
+  reporter the report names (`noreply-dmarc-support@google.com` →
+  `google.com`). A few large senders use a different domain on purpose and
+  are listed as known aliases, such as Yahoo (`dmarc.yahoo.com` for
+  `yahooinc.com`).
 
-Only the topmost `Authentication-Results` header is read — the receiving
-server adds its own on top, so a header a forger wrote into their message
-never counts.
+**Settings → General → Report sender check** decides which reports count:
 
-A verified report also **replaces** an earlier unverified one with the same
-report ID, so a forger can't block a genuine report by sending a fake copy
-of it first. The reverse doesn't happen: an unverified copy never replaces
-a verified one.
+| Setting | Counts | Trade-off |
+|---|---|---|
+| **Standard** (default) | Everything except reports that failed DMARC, came from someone other than the reporter they name, or were sent from inside your organization | Genuine reports only drop out if they fail DMARC, which is rare |
+| **Strict** | Only reports whose sender passed DMARC (and matches, from outside) | Best protection against fake reports; also drops genuine reports from senders without a DMARC record |
+| **Off** | Every report | Nothing is left out; anyone who knows your reporting address can add fake data |
 
-The authenticated sender domain is stored with each report. It isn't
-required to match the reporter named inside the report: large senders
-legitimately differ (Yahoo sends from `dmarc.yahoo.com` for reports that
-name `yahooinc.com`).
+Changing the setting re-evaluates reports you already received. Reports
+ingested before v0.1.5-beta14 have no recorded facts and always count.
+
+Left-out reports are kept, not deleted. Each domain's **Reports** and
+**TLS reports** pages show how many were left out, with a **Review** list
+saying why for each.
+
+A counted report also replaces an earlier left-out one with the same report
+ID, so a forger can't block a genuine report by sending a fake copy first.
 
 ## Where you'll see this
 
