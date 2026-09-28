@@ -41,13 +41,19 @@ here; `docker-compose.portainer.yml` omits the `updater` service entirely.
 
 ## Azure Container Apps
 
-Re-run the deployment (button or `az deployment group create`) with a new
-`imageTag` — updates the `api`, `worker`, and resolver sidecar images
-together. Manually: `az containerapp update -n <namePrefix>-api -g <rg>
---container-name api --image ghcr.io/bjd1997/yetanotherdmarctool:<tag>`
-(and `--container-name worker` for `-worker`). If a release adds
-migrations, run the migrate job again:
-`az containerapp job start -n <namePrefix>-migrate -g <rg>`.
+Use **Update now** in the admin console, the same as on Docker Compose. It
+starts the deployment's updater job, which runs the database migrations, then
+moves the worker, the api and itself to the new release. The api's identity
+can only start that job; the job's own identity is limited to this resource
+group's container apps and jobs. Details:
+[deploy/azure/README.md](https://github.com/BJD1997/YetAnotherDmarcTool/blob/main/deploy/azure/README.md#updating).
+
+**Deployments from before v0.1.5-rc2** don't have the updater job yet:
+redeploy once with the new `imageTag` (button or `az deployment group create`
+with your original parameters). After that, **Update now** works.
+
+Redeploying with a new `imageTag` also still works, and is what applies
+changes to the template itself.
 
 ## Release channels
 
