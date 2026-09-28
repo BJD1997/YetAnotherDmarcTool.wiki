@@ -19,7 +19,7 @@ dashboard runs fine but never ingests a report.
 | `PUBLIC_BASE_URL` | **Yes** | The HTTPS URL your reverse proxy exposes this at, e.g. `https://dmarc.yourdomain.com`. Part of the Entra SSO OAuth redirect URI — get it right before enabling SSO. |
 | `POSTGRES_PASSWORD` | **Yes** | Password for the Postgres *owner* role, used only by the one-off `migrate` container. |
 | `DMARC_APP_DB_PASSWORD` | **Yes** | Password for the separate, non-superuser `dmarc_app` role the app actually connects as at runtime — this is what makes [row-level security](Multi-Tenancy-and-Row-Level-Security) apply at all (superusers and table owners are exempt from RLS regardless of `FORCE ROW LEVEL SECURITY`). |
-| `FERNET_KEY` | **Yes** | Encrypts TOTP secrets (every local-auth user, including the platform admin) and any stored per-org custom credentials. Platform-admin login enrolls TOTP, so this fails closed without it. **Losing or changing it makes existing TOTP enrollments undecryptable** — back it up, and don't reuse it across instances. Generate: `openssl rand -base64 32 \| tr '+/' '-_'` or `python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`. |
+| `FERNET_KEY` | **Yes** | Encrypts TOTP secrets (every local-auth user, including the platform admin). Platform-admin login enrolls TOTP, so this fails closed without it. **Back it up**: losing it makes existing TOTP enrollments undecryptable (users then sign in with a recovery code, or an admin resets their MFA). To rotate, list the new key first and the old one after it, comma-separated. Generate: `openssl rand -base64 32 \| tr '+/' '-_'` or `python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`. |
 | `POSTGRES_USER` / `POSTGRES_DB` | No (defaults fine) | The Postgres owner role name and database name. |
 | `FORWARDED_ALLOW_IPS` | Recommended | Your reverse proxy's own IP, so real client IPs — not the proxy's — get logged in sessions and the sign-in audit log. Leave unset (trusts nothing external) if you're not behind a reverse proxy. |
 
@@ -39,19 +39,22 @@ dashboard runs fine but never ingests a report.
 
 | Variable | Required | What it does |
 |---|---|---|
-| `HOSTED_REPORTS_TENANT_ID` / `HOSTED_REPORTS_MAILBOX_ADDRESS` / `HOSTED_REPORTS_ADDRESS_DOMAIN` | Optional (all three or none) | For organizations with no mailbox of their own to dedicate: issues `<local-part>+<tag>@HOSTED_REPORTS_ADDRESS_DOMAIN` addresses that land in the shared mailbox via plus-addressing. `HOSTED_REPORTS_ADDRESS_DOMAIN` **must** be the same domain as `HOSTED_REPORTS_MAILBOX_ADDRESS` — plus-addressing doesn't route across domains. Leave all three blank to disable the feature entirely. |
+| `HOSTED_REPORTS_TENANT_ID` / `HOSTED_REPORTS_MAILBOX_ADDRESS` | Optional (both or neither) | For organizations with no mailbox of their own to dedicate: issues `<mailbox>+<tag>@<mailbox's domain>` addresses that land in the shared mailbox via plus-addressing. The addresses always use the mailbox's own domain, since plus-addressing doesn't route across domains. Leave both blank to disable the feature. |
+| `HOSTED_REPORTS_ADDRESS_DOMAIN` | Optional, normally unset | Overrides the addresses' domain. Defaults to the mailbox's domain, which it has to match anyway. |
 
 ## Cloudflare (optional)
 
 | Variable | Required | What it does |
 |---|---|---|
-| `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ZONE_ID` | Optional | Auto-creates the RFC 7489 §7.1 authorization record each domain needs on `HOSTED_REPORTS_ADDRESS_DOMAIN`'s zone. Use a scoped API Token (`Zone:DNS:Edit` on that one zone), never the legacy Global API Key. Leave blank to fall back to manual setup instructions instead. |
+| `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ZONE_ID` | Optional | Auto-creates, and removes again, the RFC 7489 §7.1 authorization record each domain using a hosted address needs, in the Cloudflare zone of the hosted mailbox's domain. Use a scoped API Token (`Zone:DNS:Edit` on that one zone), never the legacy Global API Key. Leave blank to fall back to manual setup instructions instead. |
 
 ## Platform admin bootstrap
 
 | Variable | Required | What it does |
 |---|---|---|
 | `PLATFORM_ADMIN_BOOTSTRAP_EMAIL` / `PLATFORM_ADMIN_BOOTSTRAP_PASSWORD` | Recommended | If no platform admin exists yet, the `migrate` container creates one from these on startup. Change the password after first login — these vars can then be left as-is; bootstrap is a no-op once an admin already exists. |
+| `PLATFORM_ADMIN_SESSION_IDLE_TIMEOUT_HOURS` / `PLATFORM_ADMIN_SESSION_ABSOLUTE_TIMEOUT_HOURS` | Optional (default 4 / 24) | How long a break-glass admin sign-in lasts: ends after this many hours unused, and after the absolute limit however active. Normal sign-ins, including an operator organization's admins, keep 12 hours idle / 7 days. Deliberately not changeable from the admin console. |
+| `API_DOCS_ENABLED` | Optional (default `false`) | Serves the interactive API docs at `/docs`, `/redoc` and `/openapi.json`. Off on public instances; turn on for local development. |
 
 ## security.txt (optional, RFC 9116)
 
