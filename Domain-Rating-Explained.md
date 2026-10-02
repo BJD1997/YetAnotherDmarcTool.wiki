@@ -50,14 +50,19 @@ Next to the grade, each domain shows whether its DMARC pass rate is
 the 28 before. It only counts as a trend when the change is:
 
 - **real, not chance:** a statistical test that weighs message counts, so 2
-  failures out of 28 messages count for much less than 200 out of 2,800;
+  failures out of 28 messages count for much less than 200 out of 2,800.
+  For quiet domains it uses an exact test, which stays reliable with only a
+  handful of messages;
 - **at least 2 percentage points;**
+- **more than a swing of one or two messages:** at least 3 more failed
+  messages than usual for that domain;
 - **lasting:** on at least 3 different days in the last week.
 
 A quiet domain with one bad day stays stable; the same failures on several
-days trend down. Under 20 messages in either period it says "not enough mail
-yet". A domain trending down also gets an Action queue item. Trends are
-recalculated every 6 hours.
+days trend down. A domain that already sees a few failures every week (from
+forwarding, say) isn't flagged for those. With fewer than 10 messages in the
+last week it says "not enough mail yet". A domain trending down also gets an
+Action queue item. Trends are recalculated every 6 hours.
 
 ## See also
 
