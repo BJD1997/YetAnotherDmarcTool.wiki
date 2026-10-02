@@ -37,7 +37,14 @@ A notification counts as acted on once its domain, selector or sender is
 handled, whoever did it. It replaces the "New in your reports" notice on
 the Overview.
 
-## STARTTLS from TLS-RPT reports (planned for v0.2.0)
+## Rating period per organization (planned for v0.2.0)
+
+The 90 days behind each domain's grade, the failing-messages count, "ready
+to enforce", the Action queue's sender items and the Senders list's default
+range become a setting per organization: 30, 60, 90 or 180 days. Shorter
+reacts faster to a fix; longer is steadier.
+
+## STARTTLS from TLS-RPT reports (in v0.2.0-beta1)
 
 The STARTTLS check connects to each MX host on port 25, which Azure (and
 many other cloud hosts) block. Instead, it can read the TLS-RPT reports
