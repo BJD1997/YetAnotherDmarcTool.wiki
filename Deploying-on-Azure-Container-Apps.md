@@ -10,7 +10,7 @@ dozen numeric fields individually.
 
 > **This page is the narrative overview.** The exact parameter tables,
 > prerequisites, and manual `az deployment` path live in
-> [`deploy/azure/README.md`](https://github.com/BJD1997/YetAnotherDmarcTool/blob/v0.1.5-beta/deploy/azure/README.md)
+> [`deploy/azure/README.md`](https://github.com/BJD1997/YetAnotherDmarcTool/blob/main/deploy/azure/README.md)
 > in the repo, right next to the Bicep source it documents — that file is
 > the source of truth; this page won't duplicate it.
 
@@ -25,9 +25,12 @@ dozen numeric fields individually.
 - **Container Apps environment**: `api` (external ingress, HTTP-concurrency
   autoscale) and `worker` (internal, KEDA Postgres-queue-depth autoscale),
   each running a DNSSEC Unbound resolver sidecar.
-- A one-off **migrate job** that creates the app's database role, runs
+- A **migrate job** that creates or updates the app's database role, runs
   Alembic, and bootstraps the platform admin — gated so the apps don't start
   until it succeeds.
+- An **updater job** behind **Update now** in the admin console: runs the
+  migrations, then moves the worker, api and itself to the new release. See
+  [Updating & Release Channels](Updating-and-Release-Channels).
 
 ## Sizing tiers
 
@@ -39,20 +42,13 @@ availability** is a separate, independent checkbox — not tied to any tier
 it's hidden for Test/Small, since Azure's Burstable Postgres tier those two
 use doesn't support zone-redundant HA at all.
 
-## Current status
+## Status
 
-The Deploy-to-Azure button resolves a real, compiled template
-(`bicep build` clean — 0 errors, 0 warnings) with its parameters
-cross-checked against the Portal wizard. What it hasn't had yet is a
-deployment against a live Azure subscription, so treat the first click as
-the actual end-to-end test — if anything doesn't resolve as expected, the
-manual `az deployment group create -f main.bicep` path
-(documented in [`deploy/azure/README.md`](https://github.com/BJD1997/YetAnotherDmarcTool/blob/v0.1.5-beta/deploy/azure/README.md#manual-deploy-instead-of-the-button))
-is the fallback, and `az deployment group what-if` previews before anything
-is actually created.
-
-This work currently lives on the `v0.1.5-beta` branch, not yet promoted to
-`master`/a stable release.
+Stable since v0.1.5: deployed on a live subscription and updated in place
+with **Update now**. To preview a change to an existing deployment, run
+`az deployment group what-if` first; the manual
+`az deployment group create -f main.bicep` path is
+[in the repo README](https://github.com/BJD1997/YetAnotherDmarcTool/blob/main/deploy/azure/README.md#manual-deploy-instead-of-the-button).
 
 ## Next step
 

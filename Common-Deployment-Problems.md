@@ -30,7 +30,7 @@ OAuth redirect URI.
 
 ## Azure: Fernet key rejected by the deployment wizard
 
-Fixed as of the `v0.1.5-beta` branch — an earlier version of the wizard's
+Fixed in v0.1.5 — an earlier version of the wizard's
 validation regex rejected every key the documented generate command
 produces (it excluded the base64 padding character `=`, which a real
 32-byte key always ends in). If you're on an older release, pull the
