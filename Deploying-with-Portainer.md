@@ -71,9 +71,19 @@ stack and redeploy once:
 | `PORTAINER_TLS_VERIFY` | Optional, default `true`. Portainer's own HTTPS certificate is self-signed out of the box: use its `http://` port, a trusted certificate, or set this to `false` |
 
 **Keep the token tight.** An access token can do whatever its Portainer user
-can. Create it for a user that only has access to this environment (in
-Portainer CE: a standard user, with a team that has access to just this
-environment), not for the main admin.
+can, so don't create it for your main admin. In Portainer (Community Edition
+is enough):
+
+1. **Settings → Users:** add a standard user, e.g. `yadt-updater`.
+2. **Settings → Teams:** add a team with that user in it.
+3. **Environments:** give the team access to this environment.
+4. **The YetAnotherDmarcTool stack → Access control:** restrict it to that
+   team (otherwise only administrators can update it, and the token is
+   refused).
+5. Sign in as that user and create the access token there.
+
+That token can then redeploy this stack only: other stacks that aren't
+shared with the team stay out of its reach.
 
 **What Update now does:** it checks the version is a real, newer release,
 then asks Portainer to redeploy this stack with that `IMAGE_TAG` and fresh
