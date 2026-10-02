@@ -22,8 +22,9 @@ An in-app update:
 
 It only accepts a real release tag newer than the running version.
 
-**Upgrading from v0.1.5-beta9 or older:** the updater in those versions
-can't replace itself yet, so do that one upgrade from the host:
+**Upgrading from v0.1.4 or older (or v0.1.5-beta9 and earlier):** the
+updater in those versions can't replace itself yet, so do that one upgrade
+from the host:
 
 ```bash
 git pull   # docker-compose.yml now mounts .env writable into the updater
@@ -60,12 +61,19 @@ with your original parameters). After that, **Update now** works.
 Redeploying with a new `imageTag` also still works, and is what applies
 changes to the template itself.
 
-## Release channels
+## Release channels and version numbers
 
-Tags follow `vX.Y.Z-betaN` → `vX.Y.Z-rcN` → `vX.Y.Z` as a line stabilizes.
-`master` tracks the latest stable release; new feature work happens on its
-own `vX.Y-beta` branch until it's ready to promote. `latest` (the default
-`IMAGE_TAG`) tracks the newest published stable tag, not `master`'s tip.
+- **Feature releases** raise the middle number: `v0.2.0`, `v0.3.0`, …
+  They go through `vX.Y.Z-betaN` → `vX.Y.Z-rcN` → `vX.Y.Z`, and the work
+  happens on its own `vX.Y.Z-beta` branch until it's promoted to `main`.
+- **Patch releases** raise the last number: `v0.1.6`, `v0.1.7`, … Fixes
+  only, for the latest feature release, so a fix doesn't have to wait for
+  (or come with) the next round of features.
+
+`main` tracks the latest stable release. `latest` (the default
+`IMAGE_TAG`) tracks the newest published stable tag, not `main`'s tip.
+Turn on **Include prereleases** under admin console → Updates to be
+offered betas and release candidates too.
 
 ---
 *[← Production & Scaling](Production-and-Scaling) · [Home](Home)*

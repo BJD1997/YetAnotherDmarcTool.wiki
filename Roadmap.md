@@ -2,14 +2,14 @@
 
 Rough direction, not promises.
 
-## Per-domain trend (planned for v0.1.6)
+## Per-domain trend (planned for v0.2.0)
 
 Each domain's own page shows whether its DMARC pass rate is **trending up
 or down**: recent days compared with the period before. A domain trending
 down gets an alert in the **Action queue**, so a newly broken sender or DNS
 change shows up before the grade drops.
 
-## Ask AI how to fix an issue (planned for v0.1.6)
+## Ask AI how to fix an issue (planned for v0.2.0)
 
 An **Ask AI** button on each issue: Action queue items, failing or warning
 DNS checks, and senders with failing SPF/DKIM alignment. It opens a prompt
@@ -22,7 +22,7 @@ mailbox addresses and raw reports are never included. It's opt-in per
 organization: off until an org admin turns it on, either in the onboarding
 wizard or later in Settings.
 
-## Notifications bell (planned for v0.1.6)
+## Notifications bell (planned for v0.2.0)
 
 A bell in the top bar with a red dot for notifications nobody has acted on
 yet, stored per organization. The worker creates them as reports come in,
