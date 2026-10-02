@@ -37,7 +37,31 @@ A notification counts as acted on once its domain, selector or sender is
 handled, whoever did it. It replaces the "New in your reports" notice on
 the Overview.
 
-## IMAP report ingestion (top priority)
+## STARTTLS from TLS-RPT reports (planned for v0.2.0)
+
+The STARTTLS check connects to each MX host on port 25, which Azure (and
+many other cloud hosts) block. Instead, it can read the TLS-RPT reports
+senders like Google and Microsoft already send: how many connections to
+each MX host used TLS, and why any failed. That shows what real senders
+experienced, not one test connection.
+
+A setting picks where the result comes from:
+
+- **Port 25 probe:** what it does today; the default where port 25 is open.
+- **TLS-RPT reports:** the default on Azure.
+- **Off:** no STARTTLS check at all.
+
+Per domain, with TLS-RPT reports as the source:
+
+- **Domain's TLS-RPT record points at the connected or hosted mailbox, and
+  reports have come in:** pass or fail from those reports.
+- **Record is set up, but no reports yet:** shown as *waiting for reports*,
+  neither passed nor failed, and left out of the grade until reports arrive.
+- **No TLS-RPT record reaching the app's mailbox, on Azure:** the check is
+  off for that domain and left out of the grade, with a hint that adding
+  TLS-RPT enables it.
+
+## IMAP and Google Workspace report ingestion (planned for v0.3.0)
 
 Today, mailbox-based report ingestion goes exclusively through Microsoft
 Graph (Entra app-only) — great if you're on Microsoft 365, but it turns away
