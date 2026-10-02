@@ -28,6 +28,16 @@ redirect URI, or was set/changed after the app registration was created.
 Get `PUBLIC_BASE_URL` right before configuring SSO — it's part of the
 OAuth redirect URI.
 
+## STARTTLS check: "Could not connect to <mx host>:25"
+
+The STARTTLS check connects to each MX host on port 25. Many cloud
+networks block outbound port 25: Azure does for every subscription type
+except Enterprise Agreement, and so do most VPS providers until you ask.
+Every domain then shows a STARTTLS error and a lower grade, though nothing
+is wrong with its mail. Set `STARTTLS_CHECK_ENABLED=false` (on Azure, the
+default since v0.1.7: `enableStarttlsCheck`) and the check is skipped and
+left out of the grade.
+
 ## Azure: Fernet key rejected by the deployment wizard
 
 Fixed in v0.1.5 — an earlier version of the wizard's
