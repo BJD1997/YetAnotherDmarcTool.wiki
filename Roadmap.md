@@ -9,6 +9,18 @@ or down**: recent days compared with the period before. A domain trending
 down gets an alert in the **Action queue**, so a newly broken sender or DNS
 change shows up before the grade drops.
 
+## Ask AI how to fix an issue (planned for v0.1.6)
+
+An **Ask AI** button on each issue: Action queue items, failing or warning
+DNS checks, and senders with failing SPF/DKIM alignment. It opens a prompt
+with only the facts behind that issue (for example the domain, the current
+record, the sender's IPs and pass rates), shown in a preview first. From
+there it opens in Claude or ChatGPT with the prompt filled in, or copies it
+for Gemini and other AI tools. The link opens in your own browser; the app
+itself never contacts an AI service. Organization names, user emails,
+mailbox addresses and raw reports are never included. A per-organization
+switch in Settings turns it off for everyone in that organization.
+
 ## IMAP report ingestion (top priority)
 
 Today, mailbox-based report ingestion goes exclusively through Microsoft
