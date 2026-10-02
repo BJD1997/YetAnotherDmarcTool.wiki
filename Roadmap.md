@@ -9,7 +9,7 @@ or down**: recent days compared with the period before. A domain trending
 down gets an alert in the **Action queue**, so a newly broken sender or DNS
 change shows up before the grade drops.
 
-## Ask AI how to fix an issue (planned for v0.2.0)
+## Ask AI how to fix an issue (in v0.2.0-beta4)
 
 An **Ask AI** button on each issue: Action queue items, failing or warning
 DNS checks, and senders with failing SPF/DKIM alignment. It opens a prompt

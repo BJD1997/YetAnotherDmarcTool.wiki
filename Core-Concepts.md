@@ -18,6 +18,8 @@ it does.
   — the sweep cadence and why unverified domains are never auto-checked.
 - **[Domain Rating: How the 0–100 Score Is Calculated](Domain-Rating-Explained)**
   — the weighted formula behind the single letter grade.
+- **[Ask AI](Ask-AI)**
+  — the opt-in button that turns an issue into a question for an AI assistant, and what it shares.
 
 ---
 *[← Getting Started](Getting-Started) · [Home](Home) · [Architecture & Internals →](Architecture-and-Internals)*
