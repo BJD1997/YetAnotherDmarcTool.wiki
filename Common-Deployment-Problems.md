@@ -34,9 +34,9 @@ The STARTTLS check connects to each MX host on port 25. Many cloud
 networks block outbound port 25: Azure does for every subscription type
 except Enterprise Agreement, and so do most VPS providers until you ask.
 Every domain then shows a STARTTLS error and a lower grade, though nothing
-is wrong with its mail. Set `STARTTLS_CHECK_ENABLED=false` (on Azure, the
-default since v0.1.7: `enableStarttlsCheck`) and the check is skipped and
-left out of the grade.
+is wrong with its mail. Set `STARTTLS_CHECK_MODE=tls_rpt` to take the result
+from the TLS-RPT reports senders send instead (the Azure default since
+v0.2.0), or `off` to skip it. Either way the port-25 test no longer runs.
 
 ## Azure: Fernet key rejected by the deployment wizard
 
