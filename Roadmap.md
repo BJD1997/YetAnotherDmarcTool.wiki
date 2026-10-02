@@ -22,6 +22,21 @@ mailbox addresses and raw reports are never included. It's opt-in per
 organization: off until an org admin turns it on, either in the onboarding
 wizard or later in Settings.
 
+## Notifications bell (planned for v0.1.6)
+
+A bell in the top bar with a red dot for notifications nobody has acted on
+yet, stored per organization. The worker creates them as reports come in,
+instead of the app scanning reports on every page load:
+
+- **New domain detected:** opens Domains to add or dismiss it.
+- **New DKIM selector detected:** opens that domain's DKIM selectors. If the
+  sender signing with it isn't approved yet, it opens that sender first, so
+  it gets approved or rejected before the selector is monitored.
+
+A notification counts as acted on once its domain, selector or sender is
+handled, whoever did it. It replaces the "New in your reports" notice on
+the Overview.
+
 ## IMAP report ingestion (top priority)
 
 Today, mailbox-based report ingestion goes exclusively through Microsoft
