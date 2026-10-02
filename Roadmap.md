@@ -18,8 +18,9 @@ record, the sender's IPs and pass rates), shown in a preview first. From
 there it opens in Claude or ChatGPT with the prompt filled in, or copies it
 for Gemini and other AI tools. The link opens in your own browser; the app
 itself never contacts an AI service. Organization names, user emails,
-mailbox addresses and raw reports are never included. A per-organization
-switch in Settings turns it off for everyone in that organization.
+mailbox addresses and raw reports are never included. It's opt-in per
+organization: off until an org admin turns it on, either in the onboarding
+wizard or later in Settings.
 
 ## IMAP report ingestion (top priority)
 
