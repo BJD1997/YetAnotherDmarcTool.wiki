@@ -6,9 +6,12 @@ records, asking for step-by-step fixes.
 
 ## Turning it on
 
-Off for every organization until an org admin turns it on: in the
-onboarding wizard's "AI help" step, or later under **Settings → General →
-Ask AI**. Once on, the button appears for everyone in the organization on:
+Off for every organization until an org admin turns it on. New
+organizations get the choice in the onboarding wizard's "AI help" step.
+Organizations that haven't answered yet show org admins a small card in the
+bottom-right corner, once: **Turn on**, or close it to say no. Either way
+the answer is saved, and it can be changed any time under **Settings →
+General → Ask AI**. Once on, the button appears for everyone in the organization on:
 
 - Action queue items (the Overview and each domain's Fixes);
 - DNS checks that warn or fail (a domain's DNS checks tab);
@@ -27,9 +30,12 @@ pick where it goes:
 
 The app itself never contacts an AI service.
 
-**In the question:** domain names, public DNS records (SPF, DMARC, TLS-RPT,
-MTA-STS), check results, sender names, sending IPs and their reverse DNS,
-pass rates and message counts.
+**In the question:** the issue you clicked; domain names; the mail services
+recognized from the domain's MX and SPF (e.g. Microsoft 365); public DNS
+records (SPF, DMARC, TLS-RPT, MTA-STS); check results; sender names, sending
+IPs and their reverse DNS; DKIM signatures seen; which receivers reported
+the mail; pass rates and message counts. It asks for the answer in four
+parts: likely cause, step-by-step fixes, how to check it worked, and risks.
 
 **Never in the question:** your organization's name, anyone's email
 address, your mailbox or reporting addresses (also replaced inside records,
