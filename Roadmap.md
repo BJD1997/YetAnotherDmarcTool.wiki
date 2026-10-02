@@ -22,7 +22,7 @@ mailbox addresses and raw reports are never included. It's opt-in per
 organization: off until an org admin turns it on, either in the onboarding
 wizard or later in Settings.
 
-## Notifications bell (planned for v0.2.0)
+## Notifications bell (in v0.2.0-beta3)
 
 A bell in the top bar with a red dot for notifications nobody has acted on
 yet, stored per organization. The worker creates them as reports come in,

@@ -31,6 +31,23 @@ surface here too, as a prompt to add them.
 
 The "Detected domains" panel on each organization's dashboard.
 
+## Notifications bell (from v0.2.0)
+
+You don't have to go looking for these. A bell at the top of the sidebar (the
+top bar on a phone) gets a red dot when the reports turn up something new:
+
+- **New domain in your reports:** a domain seen in reports that you haven't
+  added or dismissed. Opens Settings → Domains.
+- **A DKIM selector that isn't monitored yet:** a selector that signed the
+  domain's mail in the last 30 days. If the sender using it isn't approved
+  yet, it opens that sender first, so you approve or reject it before
+  monitoring its key. Once approved, it opens the domain's DKIM selectors.
+
+A notification clears itself once it's handled: the domain added or
+dismissed, the selector added, or its sender blocked. Org admins can also
+dismiss one. Everyone in the organization sees the bell; members can follow
+the links. New notifications are looked for every 10 minutes.
+
 ## See also
 
 - [How Reports Are Attributed to a Domain](How-Reports-Are-Attributed-to-a-Domain)

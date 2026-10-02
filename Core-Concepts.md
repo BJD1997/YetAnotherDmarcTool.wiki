@@ -12,7 +12,8 @@ it does.
 - **[SPF `~all` vs `-all`: Conditional Mode](SPF-Conditional-Mode)**
   — when a hard SPF fail stops being worth the risk.
 - **[Detected Domains: Finding Unregistered Senders](Detected-Domains)**
-  — surfacing subdomains and DKIM selectors before they cause an incident.
+  — surfacing subdomains and DKIM selectors before they cause an incident,
+  and the notifications bell that tells you about them.
 - **[How DNS Checks Are Scheduled](DNS-Check-Scheduling)**
   — the sweep cadence and why unverified domains are never auto-checked.
 - **[Domain Rating: How the 0–100 Score Is Calculated](Domain-Rating-Explained)**
