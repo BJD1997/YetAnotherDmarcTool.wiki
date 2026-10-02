@@ -48,9 +48,10 @@ can only start that job; the job's own identity is limited to this resource
 group's container apps and jobs. Details:
 [deploy/azure/README.md](https://github.com/BJD1997/YetAnotherDmarcTool/blob/main/deploy/azure/README.md#updating).
 
-**Test the updater** on the same page runs every update step on the version
+**Run test update** on the same page runs every update step on the version
 you already run: a safe way to check the Azure permissions before a real
-update.
+update. It's off by default; turn it on with `UPDATE_REHEARSAL_ENABLED=true`
+on the api (or `enableTestUpdate=true` when redeploying).
 
 **Deployments from before v0.1.5-rc2** don't have the updater job yet:
 redeploy once with the new `imageTag` (button or `az deployment group create`

@@ -55,6 +55,7 @@ dashboard runs fine but never ingests a report.
 | `PLATFORM_ADMIN_BOOTSTRAP_EMAIL` / `PLATFORM_ADMIN_BOOTSTRAP_PASSWORD` | Recommended | If no platform admin exists yet, the `migrate` container creates one from these on startup. Change the password after first login — these vars can then be left as-is; bootstrap is a no-op once an admin already exists. |
 | `PLATFORM_ADMIN_SESSION_IDLE_TIMEOUT_HOURS` / `PLATFORM_ADMIN_SESSION_ABSOLUTE_TIMEOUT_HOURS` | Optional (default 4 / 24) | How long a break-glass admin sign-in lasts: ends after this many hours unused, and after the absolute limit however active. Normal sign-ins, including an operator organization's admins, keep 12 hours idle / 7 days. Deliberately not changeable from the admin console. |
 | `API_DOCS_ENABLED` | Optional (default `false`) | Serves the interactive API docs at `/docs`, `/redoc` and `/openapi.json`. Off on public instances; turn on for local development. |
+| `UPDATE_REHEARSAL_ENABLED` | Optional (default `false`, Azure only) | Shows **Run test update** under admin console → Updates: every in-app update step on the running version, nothing changes. Turn on to check the updater after a redeploy or a permission change. |
 
 ## security.txt (optional, RFC 9116)
 
