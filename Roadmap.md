@@ -2,7 +2,7 @@
 
 Rough direction, not promises.
 
-## Per-domain trend (planned for v0.2.0)
+## Per-domain trend (in v0.2.0-beta2)
 
 Each domain's own page shows whether its DMARC pass rate is **trending up
 or down**: recent days compared with the period before. A domain trending
@@ -37,7 +37,7 @@ A notification counts as acted on once its domain, selector or sender is
 handled, whoever did it. It replaces the "New in your reports" notice on
 the Overview.
 
-## Rating period per organization (planned for v0.2.0)
+## Rating period per organization (in v0.2.0-beta2)
 
 The 90 days behind each domain's grade, the failing-messages count, "ready
 to enforce", the Action queue's sender items and the Senders list's default

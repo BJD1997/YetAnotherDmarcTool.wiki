@@ -1,7 +1,10 @@
 # Domain Rating: How the 0–100 Score Is Calculated
 
 **TL;DR:** a weighted score out of 100, from the latest check results plus
-observed DMARC pass rate over a rolling 90-day window.
+observed DMARC pass rate over a rolling window: 90 days by default. From
+v0.2.0 each organization can set it to 30, 60, 90 or 180 days under
+Settings → General ("Rating period"); the failing-messages count, "ready to
+enforce" and the Senders list's default range use the same period.
 
 ## The formula
 
@@ -39,6 +42,22 @@ optional hardening layers, not by anything broken.
 The domain list and each domain's detail page. The [policy builder](https://github.com/BJD1997/YetAnotherDmarcTool#readme)
 uses the same pass-rate signal to decide when it's actually safe to
 recommend tightening `p=`.
+
+## Trend (from v0.2.0)
+
+Next to the grade, each domain shows whether its DMARC pass rate is
+**trending up**, **stable** or **trending down**: the last 7 days against
+the 28 before. It only counts as a trend when the change is:
+
+- **real, not chance:** a statistical test that weighs message counts, so 2
+  failures out of 28 messages count for much less than 200 out of 2,800;
+- **at least 2 percentage points;**
+- **lasting:** on at least 3 different days in the last week.
+
+A quiet domain with one bad day stays stable; the same failures on several
+days trend down. Under 20 messages in either period it says "not enough mail
+yet". A domain trending down also gets an Action queue item. Trends are
+recalculated every 6 hours.
 
 ## See also
 
