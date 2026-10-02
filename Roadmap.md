@@ -2,6 +2,13 @@
 
 Rough direction, not promises.
 
+## Per-domain trend (planned for v0.1.6)
+
+Each domain's own page shows whether its DMARC pass rate is **trending up
+or down**: recent days compared with the period before. A domain trending
+down gets an alert in the **Action queue**, so a newly broken sender or DNS
+change shows up before the grade drops.
+
 ## IMAP report ingestion (top priority)
 
 Today, mailbox-based report ingestion goes exclusively through Microsoft
