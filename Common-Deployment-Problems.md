@@ -1,5 +1,22 @@
 # Common Deployment Problems
 
+## Read the api's log first (from v0.1.13)
+
+The api checks its own setup and writes what it finds to its log (in
+Portainer: the api container → Logs). Lines starting with
+**`SETUP PROBLEM:`** say what's wrong and what to change, for example:
+
+- `FERNET_KEY` missing or invalid, or no platform admin to sign in with;
+- `PUBLIC_BASE_URL` still the default, or plain http;
+- the server reached without an HTTPS reverse proxy (sign-in can't work), or
+  a proxy that isn't trusted (`FORWARDED_ALLOW_IPS`);
+- an integration half set up, or `UPDATER_SHARED_SECRET` missing or short;
+- the DNS resolver unreachable, or no worker running.
+
+Lines starting with **`SETUP TIP:`** name optional integrations you haven't
+set up (Microsoft sign-in, a Microsoft 365 mailbox, a hosted reporting
+mailbox, Cloudflare). They're fine to ignore.
+
 ## Portainer: a variable I set isn't taking effect
 
 You're likely on a **Repository** stack. Portainer only reads a
