@@ -52,10 +52,35 @@ reverse proxy's upstream at this host's `:8000` (or your `API_HOST_PORT`).
 
 ## Updating
 
-Change the `IMAGE_TAG` variable to the release you want and redeploy the
-stack — Portainer re-pulls the image. The in-app "Update now" button is for
-the CLI deployment only; it isn't wired into the Portainer path, which is
-why the `updater` service is omitted from `docker-compose.portainer.yml`.
+**By hand:** open the stack, change `IMAGE_TAG` under Environment variables
+to the new version, and click **Update the stack** with **Re-pull image**
+on. That runs the database migrations and restarts the app.
+
+**With Update now (from v0.2.0):** the admin console's Update now button
+can do the same through Portainer's API, so Portainer stays in charge of the
+stack. The stack's `updater` container does the asking; the app itself
+never holds the Portainer token. To set it up, add these variables to the
+stack and redeploy once:
+
+| Variable | Value |
+|---|---|
+| `UPDATER_SHARED_SECRET` | A random secret shared by the app and the updater: `openssl rand -hex 32` |
+| `PORTAINER_URL` | Portainer's address as the updater can reach it, e.g. `http://<docker host IP>:9000`, or `https://portainer.example.com` |
+| `PORTAINER_API_KEY` | A Portainer access token: in Portainer, your user menu → **My account** → **Access tokens** → **Add access token** |
+| `PORTAINER_STACK_ID` | The stack's number: the `id=` in its address when you open it in Portainer |
+| `PORTAINER_TLS_VERIFY` | Optional, default `true`. Portainer's own HTTPS certificate is self-signed out of the box: use its `http://` port, a trusted certificate, or set this to `false` |
+
+**Keep the token tight.** An access token can do whatever its Portainer user
+can. Create it for a user that only has access to this environment (in
+Portainer CE: a standard user, with a team that has access to just this
+environment), not for the main admin.
+
+**What Update now does:** it checks the version is a real, newer release,
+then asks Portainer to redeploy this stack with that `IMAGE_TAG` and fresh
+images. Portainer then runs the migrations, restarts the app and replaces
+the updater too. Problems show in the updater container's log, and in the
+api's log as `SETUP TIP` / `SETUP PROBLEM` lines. Stacks deployed from a Git
+repository aren't supported this way: update those in Portainer.
 
 ## Next step
 

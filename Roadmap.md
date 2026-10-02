@@ -37,6 +37,13 @@ A notification counts as acted on once its domain, selector or sender is
 handled, whoever did it. It replaces the "New in your reports" notice on
 the Overview.
 
+## Update now on Portainer (in v0.2.0-beta7)
+
+Update now in the admin console for Portainer stacks: the stack's updater
+asks Portainer's API to redeploy the stack with the new version, so
+Portainer stays in charge of it. See
+[Deploying with Portainer](Deploying-with-Portainer#updating).
+
 ## Rating period per organization (in v0.2.0-beta2)
 
 The 90 days behind each domain's grade, the failing-messages count, "ready
