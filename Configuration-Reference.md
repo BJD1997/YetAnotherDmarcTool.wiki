@@ -46,7 +46,7 @@ dashboard runs fine but never ingests a report.
 
 | Variable | Required | What it does |
 |---|---|---|
-| `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ZONE_ID` | Optional | Auto-creates, and removes again, the RFC 7489 §7.1 authorization record each domain using a hosted address needs, in the Cloudflare zone of the hosted mailbox's domain. Use a scoped API Token (`Zone:DNS:Edit` on that one zone), never the legacy Global API Key. Leave blank to fall back to manual setup instructions instead. |
+| `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ZONE_ID` | Optional | Auto-creates, and removes again, the RFC 7489 §7.1 authorization record each domain using a hosted address needs, in the Cloudflare zone of the hosted mailbox's domain. Use a scoped API Token (`Zone:DNS:Edit` on that one zone, nothing else), never the legacy Global API Key. Also set the token's **Client IP Address Filtering** to the server's outbound IP and give it an expiry date, so a leaked token is useless elsewhere and doesn't last forever. Leave blank to fall back to manual setup instructions instead. |
 
 ## Platform admin bootstrap
 

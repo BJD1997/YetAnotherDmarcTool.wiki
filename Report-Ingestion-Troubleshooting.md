@@ -10,10 +10,14 @@ to the sync error:
 1. **Mail access consent**: the organization's Global Admin must click the
    mail-access admin-consent link and approve it (grants the app's Mail
    Access application, app-only `Mail.Read`, permission in the tenant).
-2. **Exchange Application Access Policy** (done outside this app, in
-   Exchange Online PowerShell) — this is the step that matters for
-   security: without it, an app-only Graph token for `Mail.Read` can read
-   **any** mailbox in the tenant, not just the shared one.
+2. **Limit the app to the reports mailbox** (done outside this app, in
+   Exchange Online PowerShell, with RBAC for Applications or an Application
+   Access Policy) — this is the step that matters for security: without
+   it, an app-only Graph token for `Mail.Read` can read **any** mailbox in
+   the tenant, not just the shared one. With RBAC for Applications, a sync
+   that worked and then fails after you removed the Entra grant means the
+   Exchange role assignment isn't active yet (it can take up to 2 hours) or
+   its scope doesn't include the reports mailbox.
 
 Full commands for both → **[Onboarding Your First Organization](Onboarding-Your-First-Organization)**
 step 3.
@@ -23,9 +27,10 @@ step 3.
 Click "Resync now" (or wait for the next scheduled poll, every 10 minutes).
 As platform admin, `/admin/job-runs` shows every mailbox-poll attempt across
 all organizations — a `success` row for this org's `mailbox_poll` job
-confirms it end-to-end, and doubles as confirmation the Application Access
-Policy is scoped correctly (a mis-scoped policy fails here, not silently).
-Run `Test-ApplicationAccessPolicy` again if that row keeps failing.
+confirms it end-to-end, and doubles as confirmation the scoping is
+correct (a mis-scoped policy or role assignment fails here, not silently).
+Run `Test-ServicePrincipalAuthorization` (RBAC for Applications) or
+`Test-ApplicationAccessPolicy` again if that row keeps failing.
 
 ## No reports ingested at all, from any organization
 
