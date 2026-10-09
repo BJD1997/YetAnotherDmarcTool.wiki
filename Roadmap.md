@@ -124,8 +124,14 @@ tokens. Planned:
   change is logged and shows up as a notification for platform admins.
 - **`FERNET_KEY` rotation:** two keys at once and a job that re-encrypts
   everything, so a leaked key can be replaced.
-- **Passkeys for platform admins:** phishing-resistant sign-in, with TOTP
-  as fallback.
+- **Passkeys for every local account:** platform admins, org admins and
+  users get phishing-resistant sign-in, with TOTP as fallback; managed on
+  the Account tab, and cleared along with 2FA when an admin resets it.
+  Optionally required: an org admin can require a passkey for the
+  organization's local accounts, and a platform admin for the platform
+  admins; anyone without one is asked to add it at their next sign-in.
+  Accounts that sign in with Microsoft get this from Entra instead
+  (passkeys and Conditional Access in the tenant).
 - **Signed images:** release images signed with build provenance, checked
   by the updater before it updates.
 - **Azure:** secrets wrapped by a Key Vault key through managed identity, so
