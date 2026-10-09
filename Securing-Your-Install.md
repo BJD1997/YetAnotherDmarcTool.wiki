@@ -24,16 +24,29 @@ bypass host firewalls such as UFW: a UFW rule won't block them.
    Make it survive a reboot with your distribution's tooling (for example
    `iptables-persistent` on Debian/Ubuntu).
 
-## Keep backups and old env files out of the install folder
+## Keep the install folder to what the app needs
 
-The updater container mounts the install folder (read-only) to run updates.
-Keep database dumps and copies of `.env` somewhere else, readable only by you:
+The install folder should hold only what the stack uses: the compose file,
+`.env`, and the `db/` and `resolver/` folders that come with the release.
+Keep everything else (notes, exports, database dumps, older copies of
+`.env`) somewhere else, readable only by you, and keep `.env` itself private:
 
 ```bash
-mkdir -p ~/dmarc-backups && chmod 700 ~/dmarc-backups
-umask 077; docker compose exec -T db pg_dump -U dmarc -Fc dmarc > ~/dmarc-backups/dmarc-$(date +%F).dump
 chmod 600 .env
 ```
+
+**Why it matters:** the updater container reads the install folder to run
+updates, and it can control Docker through the Docker socket, which amounts
+to root on the host. If the updater were ever compromised, whoever controls
+it could read everything in that folder, and through Docker reach the rest
+of the host as well. So:
+
+- Keep the folder clean, as above, so a compromised updater finds nothing
+  beyond what the stack itself needs.
+- If you don't use **Update now**, remove the `updater` service from the
+  compose file (and `UPDATER_URL` from the api). The admin console then shows
+  the manual update steps instead, and nothing in the stack has access to
+  Docker at all.
 
 ## Use your own database passwords
 
