@@ -86,6 +86,64 @@ ingest from essentially any mailbox and is the single biggest lever for
 broader self-hosted adoption. DNS-checks-only use already needs no mailbox
 at all — this is about the report side.
 
+## Server settings page and setup wizard (planned for v0.3.0)
+
+Most optional settings move from the env file to a **Server settings** page
+in the platform admin, with a first-run wizard over the same sections, so an
+env file only needs the basics (database, `FERNET_KEY`, `PUBLIC_BASE_URL`,
+updater secret). Sections:
+
+- **Microsoft 365 apps:** the mail access app and the sign-in app.
+- **Report mailbox:** the hosted reporting mailbox, and IMAP (see above).
+  Without one, organizations that sign in without Microsoft can't receive
+  reports, so the wizard makes this hard to miss.
+- **Cloudflare:** for the hosted mailbox's authorization records.
+- **Instance details:** security contact, MTA-STS policy, masking sign-in
+  IPs, the update check.
+
+A value set in the env still wins: the page shows it as "Set by the
+server's environment", read-only. Existing installs and Azure templates keep
+working unchanged, and a setting moves to the page by removing it from the
+env. Each section has a **Test** button that checks the values live.
+
+Secrets are stored encrypted with `FERNET_KEY`, like connected mailbox tokens
+and 2FA secrets today, and protected by the hardening below.
+
+## Security hardening (planned for v0.3.0)
+
+Done in v0.2.0: the app runs as a non-root user on a read-only filesystem,
+GitHub push protection for secrets, and docs for limiting the Microsoft mail
+app to the reports mailbox (RBAC for Applications) and for scoped Cloudflare
+tokens. Planned:
+
+- **Server settings safeguards:** secrets can be written but never read back
+  through the API; changing a setting needs your password and 2FA code
+  again; `SERVER_SETTINGS_LOCKED=true` makes the page read-only for installs
+  that keep everything in the env (for example Azure with Key Vault); the
+  settings table is closed to everything running for an organization; every
+  change is logged and shows up as a notification for platform admins.
+- **`FERNET_KEY` rotation:** two keys at once and a job that re-encrypts
+  everything, so a leaked key can be replaced.
+- **Passkeys for platform admins:** phishing-resistant sign-in, with TOTP
+  as fallback.
+- **Signed images:** release images signed with build provenance, checked
+  by the updater before it updates.
+- **Azure:** secrets wrapped by a Key Vault key through managed identity, so
+  a stolen database and env aren't enough; a managed identity or federated
+  credential instead of the Microsoft client secret where possible.
+- **Nothing for anonymous visitors to fingerprint:** the API stops showing
+  the version to anyone not signed in (the updater gets a token instead,
+  which needs a change to the Azure template), and the frontend is split:
+  a small, rarely changing public part with only the pages needed before
+  signing in (login, 2FA, set password, admin login), and the app itself
+  served only with a valid session. Today the login page loads the whole
+  app, and its file name gives away the exact version.
+- **Wiki page: putting YADT behind an identity-aware proxy,** so unknown
+  visitors get nothing at all: Cloudflare Access, Entra Application Proxy
+  or Front Door with Entra sign-in on Azure, or a VPN such as Tailscale.
+  Reports come in through Microsoft Graph or IMAP, outbound, so nothing
+  inbound needs an exception.
+
 ## API tokens and public API docs
 
 Today the API serves the dashboard itself: it signs in with a browser
