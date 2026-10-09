@@ -22,6 +22,7 @@
 
 **📈 [Production & Scaling](Production-and-Scaling)**
 - [Scaling Horizontally](Scaling-Horizontally)
+- [Securing Your Install](Securing-Your-Install)
 - [Updating & Releases](Updating-and-Release-Channels)
 
 **🩹 [Troubleshooting](Troubleshooting-and-FAQ)**

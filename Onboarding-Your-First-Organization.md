@@ -35,7 +35,11 @@ which case an admin-consent link for the SSO app is available from the
 mailbox setup screen (see below) and its Global Admin needs to click it once.
 
 The first user to sign in for a newly-activated organization automatically
-becomes that organization's `org_admin`.
+becomes that organization's `org_admin`, and anyone else in the tenant can
+sign in too. Before handing out the dashboard address, set **Assignment
+required** on the sign-in app in the organization's tenant and assign the
+intended admin first; see
+[Securing Your Install](Securing-Your-Install#microsoft-sign-in-choose-who-can-sign-in).
 
 ## 3. Organization (`org_admin`): connect the mailbox
 

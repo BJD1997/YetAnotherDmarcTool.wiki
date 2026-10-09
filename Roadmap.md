@@ -144,6 +144,24 @@ tokens. Planned:
   signing in (login, 2FA, set password, admin login), and the app itself
   served only with a valid session. Today the login page loads the whole
   app, and its file name gives away the exact version.
+- **Known reporters:** reports from large, known report senders (Google,
+  Microsoft, Yahoo and the like) count straight away; reports from an
+  unknown reporter domain are shown but don't count towards ratings, the
+  sender list or Ask AI until an org admin accepts that reporter. Today a
+  sender with its own DMARC-protected domain can pass the report sender
+  check and add made-up data.
+- **The expected admin, not the first sign-in:** when creating an
+  organization the platform admin enters the email address of its admin;
+  only that person becomes org admin on first Microsoft sign-in, everyone
+  else becomes a member. Today the first person in the tenant to sign in
+  becomes admin.
+- **A separate database role for cross-organization work,** so the role the
+  app normally runs as can't switch row-level security off at all. Today it
+  can, which a single SQL-injection bug could use to read every
+  organization (none is known; queries use bound parameters).
+- **Our own resolver image** on Alpine's maintained Unbound package, for
+  Docker Compose and Azure alike. The current base image (mvance/unbound)
+  hasn't been updated since October 2024.
 - **Wiki page: putting YADT behind an identity-aware proxy,** so unknown
   visitors get nothing at all: Cloudflare Access, Entra Application Proxy
   or Front Door with Entra sign-in on Azure, or a VPN such as Tailscale.
