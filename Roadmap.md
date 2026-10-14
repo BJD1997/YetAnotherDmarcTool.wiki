@@ -93,6 +93,15 @@ Microsoft, Google, another provider or local accounts:
 An organization with local accounts and no hosted mailbox on the server can
 then still receive reports. DNS checks alone keep working without any mailbox.
 
+**Trusted reporters** (in progress). Anyone can send a DMARC report to a
+domain's `rua=` address, and today a sender with its own DMARC-protected
+domain can pass the report sender check and add made-up data. Each
+organization sets how strictly reports are checked: reports from known,
+trusted reporters (Google, Microsoft, Yahoo and the like, plus any the
+organization adds) count straight away, while reports from an unknown
+reporter are shown but don't count towards ratings, the sender list or Ask
+AI until an org admin accepts that reporter.
+
 ## Sign in with Google, or any OpenID Connect provider (planned for v0.3.0)
 
 Microsoft sign-in already uses OpenID Connect (OIDC). v0.3.0 turns that into
@@ -107,6 +116,9 @@ one sign-in path with three options per organization:
   document.
 
 People sign in with their own account and 2FA is handled by their provider.
+SAML isn't planned: the providers above all speak OIDC. If you need SAML for
+an older identity provider, open an issue.
+
 **The expected admin, not the first sign-in.** When creating an organization,
 the platform admin enters the email address of its admin. Only that person
 becomes org admin on their first sign-in, with Microsoft, Google or another
@@ -114,8 +126,7 @@ provider; everyone else becomes a member. Today the first person in the
 tenant to sign in becomes admin.
 
 The Google app is set in the env like the Microsoft apps, until the server
-settings page (v0.4.0). SAML isn't planned; the providers above all speak OIDC. If you need
-SAML for an older identity provider, open an issue.
+settings page (v0.4.0).
 
 ## Server settings page and setup wizard (planned for v0.4.0)
 
@@ -177,12 +188,6 @@ tokens. Planned:
   signing in (login, 2FA, set password, admin login), and the app itself
   served only with a valid session. Today the login page loads the whole
   app, and its file name gives away the exact version.
-- **Known reporters:** reports from large, known report senders (Google,
-  Microsoft, Yahoo and the like) count straight away; reports from an
-  unknown reporter domain are shown but don't count towards ratings, the
-  sender list or Ask AI until an org admin accepts that reporter. Today a
-  sender with its own DMARC-protected domain can pass the report sender
-  check and add made-up data.
 - **A separate database role for cross-organization work,** so the role the
   app normally runs as can't switch row-level security off at all. Today it
   can, which a single SQL-injection bug could use to read every
