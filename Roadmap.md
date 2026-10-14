@@ -86,6 +86,15 @@ ingest from essentially any mailbox and is the single biggest lever for
 broader self-hosted adoption. DNS-checks-only use already needs no mailbox
 at all — this is about the report side.
 
+## Google Workspace sign-in (planned for v0.3.0)
+
+"Sign in with Google" next to "Sign in with Microsoft", for organizations on
+Google Workspace. Like Microsoft sign-in today, an organization is linked to
+its Google Workspace domain, people sign in with their own Google account,
+and 2FA is handled by Google. Together with the Google Workspace report
+ingestion above, a Google Workspace organization no longer needs a local
+account or the hosted mailbox.
+
 ## Server settings page and setup wizard (planned for v0.3.0)
 
 Most optional settings move from the env file to a **Server settings** page
@@ -94,6 +103,7 @@ env file only needs the basics (database, `FERNET_KEY`, `PUBLIC_BASE_URL`,
 updater secret). Sections:
 
 - **Microsoft 365 apps:** the mail access app and the sign-in app.
+- **Google Workspace:** the sign-in app and report ingestion.
 - **Report mailbox:** the hosted reporting mailbox, and IMAP (see above).
   Without one, organizations that sign in without Microsoft can't receive
   reports, so the wizard makes this hard to miss.
@@ -177,8 +187,7 @@ today for a single organization, without any MSP screens.
 **The MSP's own organization.** The MSP works from an operator
 organization: its own domains are monitored there like any customer's, and
 its staff are that organization's users. They sign in the same ways as any
-user: Microsoft today, passkeys from v0.3.0, and Google Workspace sign-in as
-a new option. Admins of the operator organization reach the platform admin
+user: Microsoft, and from v0.3.0 also passkeys and Google Workspace. Admins of the operator organization reach the platform admin
 with that same sign-in, so there's no separate set of admin accounts to
 manage. The platform's own admin account stays, for emergencies only.
 
