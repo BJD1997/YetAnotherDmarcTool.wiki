@@ -116,8 +116,6 @@ one sign-in path with three options per organization:
   document.
 
 People sign in with their own account and 2FA is handled by their provider.
-SAML isn't planned: the providers above all speak OIDC. If you need SAML for
-an older identity provider, open an issue.
 
 **The expected admin, not the first sign-in.** When creating an organization,
 the platform admin enters the email address of its admin. Only that person
