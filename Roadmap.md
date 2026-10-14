@@ -117,6 +117,28 @@ one sign-in path with three options per organization:
 
 People sign in with their own account and 2FA is handled by their provider.
 
+**Finding the right provider from one login page.** Microsoft and Google
+are one app for the whole server, so their buttons work for everyone. An
+organization's own provider isn't, so the login page asks first:
+
+1. **"Sign in with your company account"**: the person enters their email
+   address.
+2. YADT looks up the email domain. It routes only to organizations that
+   have **verified** that domain in YADT, so nobody can claim someone
+   else's domain, and public email domains such as gmail.com never route.
+3. The browser goes straight to that organization's provider, with the
+   email address filled in.
+4. The provider returns to one shared callback address. YADT checks the
+   signed token against the settings of the organization it sent the person
+   to (not against what comes back): the right provider, and an email
+   address on that domain.
+
+Each organization also gets a direct link, for example
+`https://dmarc.example.com/login/acme`, that skips the email step: handy to
+share or bookmark. The login page never lists organizations. An unknown
+domain gets "There's no company sign-in for this email address", plus the
+other ways to sign in.
+
 **The expected admin, not the first sign-in.** When creating an organization,
 the platform admin enters the email address of its admin. Only that person
 becomes org admin on their first sign-in, with Microsoft, Google or another
