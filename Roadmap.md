@@ -75,25 +75,42 @@ Per domain, with TLS-RPT reports as the source:
   off for that domain and left out of the grade, with a hint that adding
   TLS-RPT enables it.
 
-## IMAP and Google Workspace report ingestion (planned for v0.3.0)
+## Report mailbox of your choice: IMAP and Google Workspace (planned for v0.3.0)
 
-Today, mailbox-based report ingestion goes exclusively through Microsoft
-Graph (Entra app-only) — great if you're on Microsoft 365, but it turns away
-anyone on Google Workspace, a self-hosted Postfix/Dovecot mailbox, Fastmail,
-or any plain IMAP box. Adding a generic **IMAP** connector (app-password
-auth, plus OAuth2 for Google/Microsoft where available) would let this
-ingest from essentially any mailbox and is the single biggest lever for
-broader self-hosted adoption. DNS-checks-only use already needs no mailbox
-at all — this is about the report side.
+Today reports come in through a Microsoft 365 mailbox (Graph) or the
+server's hosted mailbox. v0.3.0 adds an **IMAP** connector (app password, or
+OAuth2 where the provider offers it) and **Google Workspace** mailboxes.
 
-## Google Workspace sign-in (planned for v0.3.0)
+Where reports come from no longer depends on how people sign in: every
+organization picks its report source in Settings, whether it signs in with
+Microsoft, Google, another provider or local accounts:
 
-"Sign in with Google" next to "Sign in with Microsoft", for organizations on
-Google Workspace. Like Microsoft sign-in today, an organization is linked to
-its Google Workspace domain, people sign in with their own Google account,
-and 2FA is handled by Google. Together with the Google Workspace report
-ingestion above, a Google Workspace organization no longer needs a local
-account or the hosted mailbox.
+- Microsoft 365 mailbox
+- Google Workspace mailbox
+- any IMAP mailbox (self-hosted Postfix/Dovecot, Fastmail, and so on)
+- the server's hosted mailbox
+
+An organization with local accounts and no hosted mailbox on the server can
+then still receive reports. DNS checks alone keep working without any mailbox.
+
+## Sign in with Google, or any OpenID Connect provider (planned for v0.3.0)
+
+Microsoft sign-in already uses OpenID Connect (OIDC). v0.3.0 turns that into
+one sign-in path with three options per organization:
+
+- **Microsoft** (as today)
+- **Google Workspace:** "Sign in with Google", the organization linked to its
+  Google Workspace domain
+- **Any OIDC provider:** Authentik, Keycloak, Zitadel, Authelia, Okta, Auth0
+  and the like. The organization's admin enters the provider's issuer URL,
+  client ID and secret; the rest comes from the provider's discovery
+  document.
+
+People sign in with their own account and 2FA is handled by their provider.
+The "expected admin" rule applies to all three: the first person to sign in
+only becomes org admin if they're the admin named when the organization was
+created. SAML isn't planned; the providers above all speak OIDC. If you need
+SAML for an older identity provider, open an issue.
 
 ## Server settings page and setup wizard (planned for v0.3.0)
 
@@ -103,7 +120,8 @@ env file only needs the basics (database, `FERNET_KEY`, `PUBLIC_BASE_URL`,
 updater secret). Sections:
 
 - **Microsoft 365 apps:** the mail access app and the sign-in app.
-- **Google Workspace:** the sign-in app and report ingestion.
+- **Google Workspace:** the sign-in app and report ingestion. (Other OIDC
+  providers are set per organization, in that organization's settings.)
 - **Report mailbox:** the hosted reporting mailbox, and IMAP (see above).
   Without one, organizations that sign in without Microsoft can't receive
   reports, so the wizard makes this hard to miss.
@@ -187,7 +205,8 @@ today for a single organization, without any MSP screens.
 **The MSP's own organization.** The MSP works from an operator
 organization: its own domains are monitored there like any customer's, and
 its staff are that organization's users. They sign in the same ways as any
-user: Microsoft, and from v0.3.0 also passkeys and Google Workspace. Admins of the operator organization reach the platform admin
+user: Microsoft, and from v0.3.0 also passkeys, Google Workspace or another
+OIDC provider. Admins of the operator organization reach the platform admin
 with that same sign-in, so there's no separate set of admin accounts to
 manage. The platform's own admin account stays, for emergencies only.
 
