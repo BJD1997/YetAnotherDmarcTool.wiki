@@ -2,14 +2,14 @@
 
 Rough direction, not promises.
 
-## Per-domain trend (in v0.2.0-beta2)
+## Per-domain trend (in v0.2.0)
 
 Each domain's own page shows whether its DMARC pass rate is **trending up
 or down**: recent days compared with the period before. A domain trending
 down gets an alert in the **Action queue**, so a newly broken sender or DNS
 change shows up before the grade drops.
 
-## Ask AI how to fix an issue (in v0.2.0-beta4)
+## Ask AI how to fix an issue (in v0.2.0)
 
 An **Ask AI** button on each issue: Action queue items, failing or warning
 DNS checks, and senders with failing SPF/DKIM alignment. It opens a prompt
@@ -22,7 +22,7 @@ mailbox addresses and raw reports are never included. It's opt-in per
 organization: off until an org admin turns it on, either in the onboarding
 wizard or later in Settings.
 
-## Notifications bell (in v0.2.0-beta3)
+## Notifications bell (in v0.2.0)
 
 A bell in the top bar with a red dot for notifications nobody has acted on
 yet, stored per organization. The worker creates them as reports come in,
@@ -37,21 +37,21 @@ A notification counts as acted on once its domain, selector or sender is
 handled, whoever did it. It replaces the "New in your reports" notice on
 the Overview.
 
-## Update now on Portainer (in v0.2.0-beta7)
+## Update now on Portainer (in v0.2.0)
 
 Update now in the admin console for Portainer stacks: the stack's updater
 asks Portainer's API to redeploy the stack with the new version, so
 Portainer stays in charge of it. See
 [Deploying with Portainer](Deploying-with-Portainer#updating).
 
-## Rating period per organization (in v0.2.0-beta2)
+## Rating period per organization (in v0.2.0)
 
 The 90 days behind each domain's grade, the failing-messages count, "ready
 to enforce", the Action queue's sender items and the Senders list's default
 range become a setting per organization: 30, 60, 90 or 180 days. Shorter
 reacts faster to a fix; longer is steadier.
 
-## STARTTLS from TLS-RPT reports (in v0.2.0-beta1)
+## STARTTLS from TLS-RPT reports (in v0.2.0)
 
 The STARTTLS check connects to each MX host on port 25, which Azure (and
 many other cloud hosts) block. Instead, it can read the TLS-RPT reports
