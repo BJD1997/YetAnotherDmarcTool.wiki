@@ -168,6 +168,53 @@ tokens. Planned:
   Reports come in through Microsoft Graph or IMAP, outbound, so nothing
   inbound needs an exception.
 
+## MSP mode (planned for v0.4.0)
+
+For managed service providers who run YADT for their customers. A switch in
+the platform admin turns MSP mode on; with it off, YADT works as it does
+today for a single organization, without any MSP screens.
+
+**The MSP's own organization.** The MSP works from an operator
+organization: its own domains are monitored there like any customer's, and
+its staff are that organization's users. They sign in the same ways as any
+user: Microsoft today, passkeys from v0.3.0, and Google Workspace sign-in as
+a new option. Admins of the operator organization reach the platform admin
+with that same sign-in, so there's no separate set of admin accounts to
+manage. The platform's own admin account stays, for emergencies only.
+
+**MSP roles.**
+
+- **MSP admin:** MSP settings (including MSP mode itself), MSP users, and
+  the per-organization DNS verification switch below.
+- **MSP engineer:** opens customer organizations and works in them.
+- **MSP viewer:** opens customer organizations read-only.
+
+**Opening a customer's dashboard.** An MSP user opens a customer
+organization from the platform admin as a delegated session: no account is
+created in that organization, so an MSP user can never become a customer's
+first org admin (together with v0.3.0's "expected admin"). A banner shows
+whose dashboard it is and who is looking, for example "Viewing Customer X
+as Jan (MSP)".
+
+**Customer control.** A customer's org admin decides how the MSP gets in:
+always, only after approving each visit, or not at all. The choice is in
+the customer's own settings and is logged.
+
+**Audit log, in two views.**
+
+- **For the MSP:** every action by MSP staff, across all organizations.
+- **For the customer:** in their own settings, every MSP visit (who, when,
+  from which IP address) and what was viewed or changed during it.
+
+Both can be filtered by date, user, organization, action type and result,
+and exported as CSV for compliance.
+
+**Skipping DNS verification for an organization.** MSP admins can switch
+domain verification off for one organization, for example while the MSP
+sets up a customer's DNS itself. It always has an end date and switches
+itself back on, shows as a badge on the organization, and is logged. Domains
+added meanwhile are marked "added without verification".
+
 ## API tokens and public API docs
 
 Today the API serves the dashboard itself: it signs in with a browser
