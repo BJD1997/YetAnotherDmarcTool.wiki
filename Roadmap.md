@@ -107,12 +107,17 @@ one sign-in path with three options per organization:
   document.
 
 People sign in with their own account and 2FA is handled by their provider.
-The "expected admin" rule applies to all three: the first person to sign in
-only becomes org admin if they're the admin named when the organization was
-created. SAML isn't planned; the providers above all speak OIDC. If you need
+**The expected admin, not the first sign-in.** When creating an organization,
+the platform admin enters the email address of its admin. Only that person
+becomes org admin on their first sign-in, with Microsoft, Google or another
+provider; everyone else becomes a member. Today the first person in the
+tenant to sign in becomes admin.
+
+The Google app is set in the env like the Microsoft apps, until the server
+settings page (v0.4.0). SAML isn't planned; the providers above all speak OIDC. If you need
 SAML for an older identity provider, open an issue.
 
-## Server settings page and setup wizard (planned for v0.3.0)
+## Server settings page and setup wizard (planned for v0.4.0)
 
 Most optional settings move from the env file to a **Server settings** page
 in the platform admin, with a first-run wizard over the same sections, so an
@@ -137,7 +142,7 @@ env. Each section has a **Test** button that checks the values live.
 Secrets are stored encrypted with `FERNET_KEY`, like connected mailbox tokens
 and 2FA secrets today, and protected by the hardening below.
 
-## Security hardening (planned for v0.3.0)
+## Security hardening (planned for v0.4.0)
 
 Done in v0.2.0: the app runs as a non-root user on a read-only filesystem,
 GitHub push protection for secrets, and docs for limiting the Microsoft mail
@@ -178,11 +183,6 @@ tokens. Planned:
   sender list or Ask AI until an org admin accepts that reporter. Today a
   sender with its own DMARC-protected domain can pass the report sender
   check and add made-up data.
-- **The expected admin, not the first sign-in:** when creating an
-  organization the platform admin enters the email address of its admin;
-  only that person becomes org admin on first Microsoft sign-in, everyone
-  else becomes a member. Today the first person in the tenant to sign in
-  becomes admin.
 - **A separate database role for cross-organization work,** so the role the
   app normally runs as can't switch row-level security off at all. Today it
   can, which a single SQL-injection bug could use to read every
@@ -196,7 +196,7 @@ tokens. Planned:
   Reports come in through Microsoft Graph or IMAP, outbound, so nothing
   inbound needs an exception.
 
-## MSP mode (planned for v0.4.0)
+## MSP mode (planned for v0.5.0)
 
 For managed service providers who run YADT for their customers. A switch in
 the platform admin turns MSP mode on; with it off, YADT works as it does
@@ -205,8 +205,8 @@ today for a single organization, without any MSP screens.
 **The MSP's own organization.** The MSP works from an operator
 organization: its own domains are monitored there like any customer's, and
 its staff are that organization's users. They sign in the same ways as any
-user: Microsoft, and from v0.3.0 also passkeys, Google Workspace or another
-OIDC provider. Admins of the operator organization reach the platform admin
+user: Microsoft, Google Workspace or another OIDC provider (v0.3.0), with
+passkeys from v0.4.0. Admins of the operator organization reach the platform admin
 with that same sign-in, so there's no separate set of admin accounts to
 manage. The platform's own admin account stays, for emergencies only.
 
