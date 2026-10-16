@@ -12,7 +12,7 @@ newly-verified domain still gets its first check within one tick rather than
 waiting the full 6 hours, since it has no prior check to compare against.
 
 **Unverified domains are never checked automatically** — DNS ownership has
-to be proven first (a TXT challenge at `_dmarc-dashboard-verify.<domain>`)
+to be proven first (a TXT challenge at `_yadt-verify.<domain>`)
 so an organization can't see check results for a domain they don't control.
 See **[Onboarding Your First Organization](Onboarding-Your-First-Organization)**
 step 5 for the verification flow, and

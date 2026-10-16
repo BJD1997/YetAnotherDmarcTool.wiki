@@ -141,7 +141,7 @@ Add each domain/subdomain to monitor. Before any best-practice checks run
 against it, the domain must prove DNS control:
 
 1. Click "How to verify" on the newly-added domain to get a TXT record name
-   (`_dmarc-dashboard-verify.<domain>`) and a token value.
+   (`_yadt-verify.<domain>`) and a token value.
 2. Publish that TXT record in the domain's real DNS.
 3. Click "Check now" — once the record resolves, the domain flips to
    `verified` and checks start running.
