@@ -39,12 +39,18 @@ dashboard runs fine but never ingests a report.
 | `GOOGLE_SSO_CLIENT_ID` / `GOOGLE_SSO_CLIENT_SECRET` | Optional (v0.3.0) | Enables "Sign in with Google" for organizations on Google Workspace. See [Sign-in Providers](Sign-in-Providers). |
 | `OIDC_ALLOW_PRIVATE_ISSUERS` | Optional, default `false` (v0.3.0) | Lets organizations' own OpenID Connect providers be on a private address (and `http://`). Only when every organization on the server is trusted. |
 
+## Google Workspace report mailboxes
+
+| Variable | Required | What it does |
+|---|---|---|
+| `GOOGLE_MAIL_SERVICE_ACCOUNT_FILE` / `GOOGLE_MAIL_SERVICE_ACCOUNT_JSON` | Optional (v0.3.0) | A Google Cloud service account's JSON key (a file path, or the JSON itself) for reading Google Workspace report mailboxes through domain-wide delegation. Needed in the api and the worker. See [Connecting a Google Workspace Mailbox](Connecting-a-Google-Workspace-Mailbox). |
+
 ## Operator-hosted reporting mailbox
 
 | Variable | Required | What it does |
 |---|---|---|
 | `HOSTED_REPORTS_MAILBOX_ADDRESS` | Optional | For organizations with no mailbox of their own to dedicate: issues `<mailbox>+<tag>@<mailbox's domain>` addresses that land in this shared mailbox via plus-addressing (the provider must deliver `name+anything@domain` to `name@domain`). The addresses always use the mailbox's own domain. Leave blank to disable the feature. |
-| `HOSTED_REPORTS_SOURCE` | Optional, default `microsoft` (v0.3.0) | How the hosted mailbox is read: `microsoft` (a Microsoft 365 mailbox, needs `HOSTED_REPORTS_TENANT_ID` and the mailbox app) or `imap`. |
+| `HOSTED_REPORTS_SOURCE` | Optional, default `microsoft` (v0.3.0) | How the hosted mailbox is read: `microsoft` (a Microsoft 365 mailbox, needs `HOSTED_REPORTS_TENANT_ID` and the mailbox app), `imap`, or `google` (needs the Google service account below). |
 | `HOSTED_REPORTS_TENANT_ID` | With `microsoft` | The Entra tenant the hosted Microsoft 365 mailbox is in. |
 | `HOSTED_REPORTS_IMAP_HOST`, `_PORT` (993), `_SECURITY` (`ssl`/`starttls`), `_USERNAME`, `_PASSWORD` | With `imap` (v0.3.0) | The hosted mailbox's IMAP server. Set by you as platform admin, so a private address (your own mail server) is allowed. |
 | `HOSTED_REPORTS_IMAP_FOLDER` / `HOSTED_REPORTS_IMAP_PROCESSED_FOLDER` | Optional (`INBOX` / `DMARC processed`) | Where reports arrive, and where they're moved once stored (created if missing). |
