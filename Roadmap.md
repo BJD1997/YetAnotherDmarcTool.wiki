@@ -75,7 +75,7 @@ Per domain, with TLS-RPT reports as the source:
   off for that domain and left out of the grade, with a hint that adding
   TLS-RPT enables it.
 
-## Report mailbox of your choice: IMAP and Google Workspace (planned for v0.3.0)
+## Report mailbox of your choice: IMAP and Google Workspace (in the v0.3.0 betas)
 
 Today reports come in through a Microsoft 365 mailbox (Graph) or the
 server's hosted mailbox. v0.3.0 adds an **IMAP** connector (app password, or
