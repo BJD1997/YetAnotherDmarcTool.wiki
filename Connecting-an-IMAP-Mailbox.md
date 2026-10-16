@@ -2,8 +2,8 @@
 
 From v0.3.0, any mailbox that speaks IMAP can be an organization's report
 mailbox: Fastmail, a self-hosted Postfix/Dovecot server, Google Workspace with
-an app password, and so on. It works for organizations with or without
-Microsoft sign-in. An organization connects one mailbox of its own; the hosted
+an app password, and so on. It works for every organization, whatever it
+signs in with. An organization connects one mailbox of its own; the hosted
 reporting addresses keep working alongside it, per domain.
 
 ## Setting it up
@@ -57,3 +57,24 @@ shows each sync's result.
 
 ---
 *[← Onboarding Your First Organization](Onboarding-Your-First-Organization) · [Home](Home)*
+
+
+## A Microsoft 365 mailbox without Microsoft sign-in
+
+From v0.3.0, an organization that signs in another way (local accounts,
+Google, its own provider) can still connect a **Microsoft 365** report
+mailbox. Settings → Mailbox → **Microsoft 365 mailbox** → **Test sign-in with
+Microsoft**: sign in once with a Microsoft work account of the organization,
+its email on one of the organization's verified domains. That tenant becomes
+the mailbox's tenant; then the Global Admin grants mail access as usual. A
+tenant that another organization on the server already uses is refused, so
+no organization can read another's reports.
+
+## The hosted mailbox over IMAP
+
+The server's shared hosted mailbox (the `<name>+<tag>@...` addresses) can be
+read over IMAP too: `HOSTED_REPORTS_SOURCE=imap` with the
+`HOSTED_REPORTS_IMAP_*` settings (see
+[Configuration Reference](Configuration-Reference)). Reports are routed to the
+right organization by the address they were sent to, then marked read and
+moved like an organization's own IMAP mailbox.

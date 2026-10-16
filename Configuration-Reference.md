@@ -43,7 +43,12 @@ dashboard runs fine but never ingests a report.
 
 | Variable | Required | What it does |
 |---|---|---|
-| `HOSTED_REPORTS_TENANT_ID` / `HOSTED_REPORTS_MAILBOX_ADDRESS` | Optional (both or neither) | For organizations with no mailbox of their own to dedicate: issues `<mailbox>+<tag>@<mailbox's domain>` addresses that land in the shared mailbox via plus-addressing. The addresses always use the mailbox's own domain, since plus-addressing doesn't route across domains. Leave both blank to disable the feature. |
+| `HOSTED_REPORTS_MAILBOX_ADDRESS` | Optional | For organizations with no mailbox of their own to dedicate: issues `<mailbox>+<tag>@<mailbox's domain>` addresses that land in this shared mailbox via plus-addressing (the provider must deliver `name+anything@domain` to `name@domain`). The addresses always use the mailbox's own domain. Leave blank to disable the feature. |
+| `HOSTED_REPORTS_SOURCE` | Optional, default `microsoft` (v0.3.0) | How the hosted mailbox is read: `microsoft` (a Microsoft 365 mailbox, needs `HOSTED_REPORTS_TENANT_ID` and the mailbox app) or `imap`. |
+| `HOSTED_REPORTS_TENANT_ID` | With `microsoft` | The Entra tenant the hosted Microsoft 365 mailbox is in. |
+| `HOSTED_REPORTS_IMAP_HOST`, `_PORT` (993), `_SECURITY` (`ssl`/`starttls`), `_USERNAME`, `_PASSWORD` | With `imap` (v0.3.0) | The hosted mailbox's IMAP server. Set by you as platform admin, so a private address (your own mail server) is allowed. |
+| `HOSTED_REPORTS_IMAP_FOLDER` / `HOSTED_REPORTS_IMAP_PROCESSED_FOLDER` | Optional (`INBOX` / `DMARC processed`) | Where reports arrive, and where they're moved once stored (created if missing). |
+| `HOSTED_REPORTS_IMAP_AUTHSERV_ID` | With `imap` | The mail server's ID: the first word of the `Authentication-Results` header it adds to incoming mail. Only its checks count for the report sender check, and nothing is read until it's set; the hosted mailbox's sync error names the ID it found. |
 | `HOSTED_REPORTS_ADDRESS_DOMAIN` | Optional, normally unset | Overrides the addresses' domain. Defaults to the mailbox's domain, which it has to match anyway. |
 
 ## Cloudflare (optional)
