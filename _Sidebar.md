@@ -7,6 +7,7 @@
 - [Configuration Reference](Configuration-Reference)
 - [Onboarding an Organization](Onboarding-Your-First-Organization)
 - [IMAP Mailbox](Connecting-an-IMAP-Mailbox)
+- [Sign-in Providers](Sign-in-Providers)
 
 **🧠 [Core Concepts](Core-Concepts)**
 - [Multi-Tenancy & RLS](Multi-Tenancy-and-Row-Level-Security)

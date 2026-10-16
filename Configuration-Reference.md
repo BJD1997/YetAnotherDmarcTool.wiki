@@ -36,6 +36,8 @@ dashboard runs fine but never ingests a report.
 | Variable | Required | What it does |
 |---|---|---|
 | `ENTRA_SSO_CLIENT_ID` / `ENTRA_SSO_CLIENT_SECRET` | Optional | Enables "Sign in with Microsoft" (delegated OIDC) for organizations on Microsoft 365. Local email+password+TOTP login works the same either way. |
+| `GOOGLE_SSO_CLIENT_ID` / `GOOGLE_SSO_CLIENT_SECRET` | Optional (v0.3.0) | Enables "Sign in with Google" for organizations on Google Workspace. See [Sign-in Providers](Sign-in-Providers). |
+| `OIDC_ALLOW_PRIVATE_ISSUERS` | Optional, default `false` (v0.3.0) | Lets organizations' own OpenID Connect providers be on a private address (and `http://`). Only when every organization on the server is trusted. |
 
 ## Operator-hosted reporting mailbox
 

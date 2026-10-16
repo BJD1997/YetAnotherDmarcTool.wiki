@@ -102,7 +102,7 @@ organization adds) count straight away, while reports from an unknown
 reporter are shown but don't count towards ratings, the sender list or Ask
 AI until an org admin accepts that reporter.
 
-## Sign in with Google, or any OpenID Connect provider (planned for v0.3.0)
+## Sign in with Google, or any OpenID Connect provider (in the v0.3.0 betas)
 
 Microsoft sign-in already uses OpenID Connect (OIDC). v0.3.0 turns that into
 one sign-in path with three options per organization:
