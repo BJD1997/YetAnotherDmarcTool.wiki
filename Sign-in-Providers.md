@@ -1,19 +1,50 @@
 # Sign-in Providers
 
-From v0.3.0, every organization has **local accounts** (email, password and
-an authenticator app) and, next to them, at most **one sign-in provider**:
+From v0.3.0, every organization has a **break-glass account** and, next to
+it, at most **one sign-in provider**:
 
-| Provider | Set up by | What the server needs |
-|---|---|---|
-| Microsoft (Entra ID) | Platform admin: the organization's tenant ID | `ENTRA_SSO_CLIENT_ID` / `ENTRA_SSO_CLIENT_SECRET` |
-| Google Workspace | Platform admin: the organization's Workspace domain | `GOOGLE_SSO_CLIENT_ID` / `GOOGLE_SSO_CLIENT_SECRET` |
-| Any OpenID Connect provider (Authentik, Keycloak, Zitadel, Authelia, Okta, Auth0, ...) | The organization's own admin, in **Settings → Sign-in** (or the platform admin) | Nothing |
+| Provider | What the server needs |
+|---|---|
+| Microsoft (Entra ID) | `ENTRA_SSO_CLIENT_ID` / `ENTRA_SSO_CLIENT_SECRET` |
+| Google Workspace | `GOOGLE_SSO_CLIENT_ID` / `GOOGLE_SSO_CLIENT_SECRET` |
+| Any OpenID Connect provider (Authentik, Keycloak, Zitadel, Authelia, Okta, Auth0, ...) | Nothing |
 
-Local accounts keep working next to a provider, so someone without an
-account at the provider can still be added from **Team**. People who sign in
-through a provider for the first time become members, except the **admin
-email** the platform admin set for the organization: that person becomes org
-admin.
+## The break-glass account
+
+- The platform admin creates every organization **with** its break-glass
+  account: a local account (email, password and authenticator) that is org
+  admin. The platform admin shares its one-time setup link.
+- **Only the break-glass account** chooses, switches or removes the
+  organization's provider, in **Settings → Sign-in**. It always signs in
+  with its own password and authenticator, so the organization can't lock
+  itself out by choosing a provider that doesn't work.
+- Without a provider, an organization can add more local accounts (Team).
+  Once it has a provider, the break-glass account is its only local
+  account: other local accounts are disabled and people join by signing in
+  through the provider.
+- People who sign in through the provider for the first time are members;
+  the break-glass account (or another org admin) promotes them in Team.
+- Org admins can reset the break-glass account's password or authenticator.
+  If it's locked out anyway, the platform admin can reset it, make another
+  local account the break-glass account, or set the provider directly.
+
+## Choosing or switching the provider
+
+Signed in as the break-glass account, **Settings → Sign-in**: choose the
+provider and click **Test sign-in**. A window opens where you sign in with a
+work account of your organization at that provider. **Save** only works
+after the test passed:
+
+- the account's email must be on one of the organization's **verified**
+  domains;
+- for Microsoft and Google, the tenant or Workspace is taken from the
+  provider's signed answer (nobody types it in), and one tenant or
+  Workspace belongs to one organization.
+
+Saving signs out everyone who was signed in through a provider (they sign
+in again with the new one) and disables other local accounts. A Microsoft
+365 report mailbox keeps working when the organization's sign-in moves away
+from Microsoft.
 
 ## The login page
 
@@ -26,8 +57,9 @@ admin.
   login page never names an organization: an unknown domain gets "There's no
   company sign-in for this email address".
 - **Direct link**: every organization has `https://<your server>/login/<name>`,
-  which skips the email step. Org admins find it in Settings → Sign-in; the
-  platform admin can change the name.
+  which skips the email step. The name is random (so links can't be guessed
+  from organization names); the platform admin can choose a readable one.
+  Org admins find the link in Settings → Sign-in. Lookups are rate-limited.
 
 ## Google Workspace
 
@@ -39,8 +71,9 @@ admin.
 2. Set `GOOGLE_SSO_CLIENT_ID` and `GOOGLE_SSO_CLIENT_SECRET` (env file,
    Portainer stack variables, or the Azure template's **Sign-in** step) and
    restart.
-3. Platform admin → Organizations → the organization → **Sign-in provider:
-   Google Workspace**, and enter the Workspace's primary domain.
+3. The organization's break-glass account chooses **Google Workspace** in
+   Settings → Sign-in and runs the test sign-in. (The platform admin can
+   also enter the Workspace's primary domain directly.)
 
 Only Google Workspace accounts of that Workspace get in: Google marks them
 with the Workspace domain (`hd`), which personal Gmail accounts don't have.
@@ -57,10 +90,11 @@ client secret):
 - The provider must send the user's **email address**, and mark it verified
   (or not send `email_verified` at all).
 
-Then in YADT, **Settings → Sign-in**: enter the **issuer URL**, client ID and
-client secret, and click **Test sign-in**. A window opens where you sign in
-at your provider; the test checks everything a real sign-in checks. **Save**
-only works after a test passed with exactly those settings.
+Then in YADT, signed in as the break-glass account, **Settings → Sign-in**:
+choose **Other OpenID Connect provider**, enter the **issuer URL**, client ID
+and client secret, and click **Test sign-in**. The test checks everything a
+real sign-in checks; **Save** only works after a test passed with exactly
+those settings.
 
 Examples of the issuer URL:
 
