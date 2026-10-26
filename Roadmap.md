@@ -93,7 +93,7 @@ Microsoft, Google, another provider or local accounts:
 An organization with local accounts and no hosted mailbox on the server can
 then still receive reports. DNS checks alone keep working without any mailbox.
 
-**Trusted reporters** (in progress). Anyone can send a DMARC report to a
+**Trusted reporters** (in the v0.3.0 betas, Settings → General). Anyone can send a DMARC report to a
 domain's `rua=` address, and today a sender with its own DMARC-protected
 domain can pass the report sender check and add made-up data. Each
 organization sets how strictly reports are checked: reports from known,
