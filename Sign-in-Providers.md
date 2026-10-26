@@ -46,6 +46,19 @@ in again with the new one) and disables other local accounts. A Microsoft
 365 report mailbox keeps working when the organization's sign-in moves away
 from Microsoft.
 
+People keep their account when the provider changes (from v0.3.0-beta19):
+their first sign-in through the new provider takes over their account from
+the previous one, with its role, when the email address is the same and on
+one of the organization's verified domains. A disabled account stays
+disabled.
+
+**Removing accounts:** Team shows each account's provider and marks accounts
+of a provider the organization no longer uses as *previous provider*. Org
+admins (and the platform admin, under Admin → Organizations) can remove
+those, and disabled local accounts. Accounts of the current provider can't
+be removed, only disabled: removing one would let its owner back in as a new
+account. Sign-in activity keeps the history and logs the removal.
+
 ## The login page
 
 - **Sign in with Microsoft** / **Sign in with Google** show when the server
