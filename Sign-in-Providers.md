@@ -80,7 +80,10 @@ account. Sign-in activity keeps the history and logs the removal.
    credentials → OAuth client ID**, type **Web application**, authorized
    redirect URI `https://<your server>/api/auth/google/callback`. The
    consent screen can be "External"; the app only asks for `openid email
-   profile`.
+   profile`. The project can be in any Google account (your own, for
+   example): one OAuth client serves every organization on the server, and
+   it can share a project with the mailbox service account (see
+   [Connecting a Google Workspace Mailbox](Connecting-a-Google-Workspace-Mailbox)).
 2. Set `GOOGLE_SSO_CLIENT_ID` and `GOOGLE_SSO_CLIENT_SECRET` (env file,
    Portainer stack variables, or the Azure template's **Sign-in** step) and
    restart.
