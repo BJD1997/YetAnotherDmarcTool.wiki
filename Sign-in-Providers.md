@@ -101,7 +101,9 @@ In your provider, create an application (OAuth2/OIDC, confidential, with a
 client secret):
 
 - **Redirect URI**: shown in Settings → Sign-in, for example
-  `https://dmarc.example.com/api/auth/oidc/callback`
+  `https://dmarc.example.com/api/auth/oidc/callback/<organization id>`. Each
+  organization has its own. Since v0.3.0-beta28; the older shared
+  `/api/auth/oidc/callback` no longer works.
 - **Scopes**: `openid email profile`
 - The provider must send the user's **email address**, and mark it verified
   (or not send `email_verified` at all).
