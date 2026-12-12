@@ -70,9 +70,11 @@ account. Sign-in activity keeps the history and logs the removal.
   login page never names an organization: an unknown domain gets "There's no
   company sign-in for this email address".
 - **Direct link**: every organization has `https://<your server>/login/<name>`,
-  which skips the email step. The name is random (so links can't be guessed
-  from organization names); the platform admin can choose a readable one.
-  Org admins find the link in Settings → Sign-in. Lookups are rate-limited.
+  which skips the email step: one click on **Continue** goes to the
+  provider. If you're already signed in, it opens the dashboard instead. The
+  name is random (so links can't be guessed from organization names); the
+  platform admin can choose a readable one. Org admins find the link in
+  Settings → Sign-in. Lookups are rate-limited.
 
 ## Google Workspace
 

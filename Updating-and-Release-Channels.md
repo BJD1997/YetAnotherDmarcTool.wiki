@@ -42,17 +42,23 @@ here; `docker-compose.portainer.yml` omits the `updater` service entirely.
 
 ## Azure Container Apps
 
-Use **Update now** in the admin console, the same as on Docker Compose. It
-starts the deployment's updater job, which runs the database migrations, then
-moves the worker, the api and itself to the new release. The api's identity
-can only start that job; the job's own identity is limited to this resource
-group's container apps and jobs. Details:
+Use **Update now** in the admin console, the same as on Docker Compose. The
+deployment's updater job checks for the request every 15 minutes (5, 30 or 60
+in the deployment wizard), runs the database migrations, then moves the
+worker, the api and itself to the new release. The api has no Azure
+permissions; the job's own identity is limited to this resource group's
+container apps and jobs. Details:
 [deploy/azure/README.md](https://github.com/BJD1997/YetAnotherDmarcTool/blob/main/deploy/azure/README.md#updating).
 
 **Run test update** on the same page runs every update step on the version
 you already run: a safe way to check the Azure permissions before a real
 update. It's off by default; turn it on with `UPDATE_REHEARSAL_ENABLED=true`
 on the api (or `enableTestUpdate=true` when redeploying).
+
+**Deployments from before v0.3.0-beta29** gave the api permission to start
+the updater job. Redeploy the template once, then delete the
+`<namePrefix>-update-trigger-id` identity and the custom role
+"YetAnotherDmarcTool update trigger (<resource group>)".
 
 **Deployments from before v0.1.5-rc2** don't have the updater job yet:
 redeploy once with the new `imageTag` (button or `az deployment group create`
